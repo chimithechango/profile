@@ -349,6 +349,58 @@
   body.void{overflow:hidden}
   body.void .hud, body.void main, body.void #toasts .toast:not(.keep){visibility:hidden}
   .chango.charging canvas{filter:drop-shadow(4px 4px 0 #000) drop-shadow(0 0 var(--glow,4px) var(--glowc,#ffd23b))}
+  /* the nuke ending: the page becomes the wasteland */
+  body.waste{overflow:hidden}
+  body.waste .hud, body.waste main{visibility:hidden}
+  #waste{position:fixed;inset:0;z-index:80;background:#070a05;display:flex;flex-direction:column;color:#9cff7a;font-family:var(--px)}
+  #waste .wbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-bottom:3px solid #000;background:#121a0d;font-size:9px;letter-spacing:1px;line-height:1.6}
+  #waste .wbar b{color:#ffb53b}
+  #waste .wbar .sp{flex:1}
+  #waste .wbar .dim{opacity:.6}
+  #waste .wbar a{color:#9cff7a;text-decoration:none;border:2px solid #9cff7a;padding:3px 7px}
+  #waste .wbar a:hover{background:#9cff7a;color:#000}
+  #waste iframe{flex:1;width:100%;border:0;background:#000;display:block}
+  #waste::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+  /* the robot uprising ending: robots own the page, then the war, then the ruins */
+  body.war{overflow:hidden}
+  body.war #fx{pointer-events:auto;cursor:crosshair}
+  .owned{filter:grayscale(1) sepia(1) hue-rotate(-45deg) saturate(3.5) brightness(.8)!important;transition:filter .5s}
+  .hit1{filter:sepia(.7) brightness(.65) contrast(1.25)!important}
+  .hit2{filter:sepia(1) brightness(.4) contrast(1.5)!important}
+  body.ruins{overflow:hidden}
+  body.ruins .hud, body.ruins main{visibility:hidden}
+  #ruins{position:fixed;inset:0;z-index:80;background:#120d0c;font-family:var(--px);color:#ffb08a}
+  #ruins canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  #ruins .wbar{position:relative;z-index:1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-bottom:3px solid #000;background:rgba(20,12,10,.85);font-size:9px;letter-spacing:1px;line-height:1.6}
+  #ruins .wbar b{color:#ff4f2b}
+  #ruins .wbar .sp{flex:1}
+  #ruins .wbar .dim{opacity:.6}
+  /* the alien ending: everything is abducted into a mothership zoo */
+  body.ufo, body.ufo *{cursor:none!important}
+  body.ufo{overflow:hidden}
+  body.zoo{overflow:hidden}
+  body.zoo .hud, body.zoo main{visibility:hidden}
+  #zoo{position:fixed;inset:0;z-index:80;background:#0d0820;font-family:var(--px);color:#9ff5d0}
+  #zoo canvas{position:absolute;inset:0;width:100%;height:100%}
+  #zoo .wbar{position:relative;z-index:1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-bottom:3px solid #000;background:rgba(18,10,40,.85);font-size:9px;letter-spacing:1px;line-height:1.6}
+  #zoo .wbar b{color:#7dffb8}
+  #zoo .wbar .sp{flex:1}
+  #zoo .wbar .dim{opacity:.6}
+  #tube{position:fixed;left:0;top:0;width:84px;height:100px;z-index:91;pointer-events:none;border:3px solid rgba(170,255,225,.75);border-bottom:0;border-radius:42px 42px 0 0;
+    background:linear-gradient(90deg,rgba(120,255,200,.07),rgba(210,255,240,.28) 26%,rgba(120,255,200,.05) 46%,rgba(120,255,200,.05) 72%,rgba(255,255,255,.2) 84%,rgba(120,255,200,.07));box-shadow:0 0 22px rgba(80,255,180,.35),inset 0 0 14px rgba(80,255,180,.3)}
+  #tube::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-6px;height:12px;background:#4a4f6a;border:2px solid #000;box-shadow:0 0 10px #7dffb8}
+  #tube span{position:absolute;bottom:108px;right:-4px;white-space:nowrap;font-family:var(--px);font-size:7px;color:#000;background:#9ff5d0;border:2px solid #000;padding:3px 5px}
+  body.zoo .chango canvas{animation:floaty 3s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  /* the monster ending: giga-chango stomps the page flat and naps on the rubble */
+  body.lair{overflow:hidden}
+  body.lair .hud, body.lair main{visibility:hidden}
+  #lair{position:fixed;inset:0;z-index:80;background:#140f1e;font-family:var(--px);color:#ffd9a0}
+  #lair canvas{position:absolute;inset:0;width:100%;height:100%}
+  #lair .wbar{position:relative;z-index:1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-bottom:3px solid #000;background:rgba(24,14,30,.85);font-size:9px;letter-spacing:1px;line-height:1.6;pointer-events:none}
+  #lair .wbar b{color:#b6ff3b}
+  #lair .wbar .sp{flex:1}
+  #lair .wbar .dim{opacity:.6}
   .smoke{position:fixed;width:14px;height:14px;background:#d8d2e8;z-index:92;pointer-events:none;animation:smoke 1.3s ease-out forwards}
   @keyframes smoke{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:translateY(-40px) scale(2.2)}}
   #ragCv{position:fixed;left:0;top:0;z-index:91;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 #000)}
@@ -726,7 +778,7 @@ function unlock(id){
   try{ if(id!=="power"){ chango.hop(); chango.say(["nice!","ooh, shiny.","look at you go!","another one!","certified gamer moment."][Math.floor(Math.random()*5)]+` <b>${a[2]}</b> unlocked.`,3500); } }catch(e){}
   if(id!=="hundred" && ACH.every(x=>x[0]==="hundred"||save.ach[x[0]])) setTimeout(()=>unlock("hundred"),1200);
   if(!$("#achModal").hidden) renderAch();
-  if(id==="hundred"&&!save.voidState) setTimeout(()=>blackHole(),4000);
+  if(id==="hundred"&&!endingDone()) setTimeout(ending100,4000);
 }
 function renderAch(){
   $("#achGrid").innerHTML = ACH.map(([id,ic,n,d])=>`<div class="ach ${save.ach[id]?"got":""}"><div class="ic">${ic}</div><div><b>${save.ach[id]?n:"???"}</b><span>${d}</span></div></div>`).join("");
@@ -769,7 +821,7 @@ function applyTheme(){
 }
 
 /* ================= starfield (with mouse parallax) ================= */
-var voidMode=false, cinematic=false, bh={on:false,x:0,y:0,r:0};   // void ending state (read by the starfield)
+var voidMode=false, wasteMode=false, ruinsMode=false, zooMode=false, monsterMode=false, cinematic=false, bh={on:false,x:0,y:0,r:0}, ufo={on:false,x:0,y:0};   // void ending state (read by the starfield)
 let warp = 0;
 (() => {
   const c=$("#stars"), x=c.getContext("2d"); let W,H,S=[];
@@ -783,7 +835,11 @@ let warp = 0;
     warp*=.97;
     const cols=[C.cyan,C.pink,C.ink,C.lime];
     S.forEach((s,i)=>{
-      if(bh.on){   // black hole: stars spiral in and respawn at the edges
+      if(ufo.on){   // tractor beam: the stars get hauled up into the saucer and don't come back
+        if(s.gone) return;
+        const dx=ufo.x-s.x, dy=ufo.y-s.y, d=Math.hypot(dx,dy)||1, f=Math.min(14,2+600/d);
+        s.x+=dx/d*f; s.y+=dy/d*f; if(d<24){ s.gone=true; return; }
+      } else if(bh.on){   // black hole: stars spiral in and respawn at the edges
         const dx=bh.x-s.x, dy=bh.y-s.y, d=Math.hypot(dx,dy)||1, f=Math.min(26,1400/d);
         s.x+=(dx*.7-dy*.55)/d*f; s.y+=(dy*.7+dx*.55)/d*f;
         if(d<bh.r+6){ const e=Math.random()*4|0; s.x=e===0?0:e===1?W:Math.random()*W; s.y=e===2?0:e===3?H:Math.random()*H; }
@@ -1366,7 +1422,7 @@ const isElder=()=>save.voidState==="restored";
 const changoPal=()=>isElder()?ELDER_PAL:PAL;
 const CRAZY_LINES=["AAAAAAAAA!!!","WHEEEEEE","BANANA MODE ACTIVATED 🍌","CAN'T STOP WON'T STOP","OOK OOK OOK OOK","catch me if you can!!","too many clicks. TOO MANY.","🍌🍌🍌🍌🍌","zoom zoom","I SEE COLORS"];
 const vw = () => document.documentElement.clientWidth||innerWidth, vh = () => document.documentElement.clientHeight||innerHeight;
-function drawMonkey(x,face,look,blink,P,elder){
+function drawMonkey(x,face,look,blink,P,elder,suit=suited(),gear=geared()){
   x.clearRect(0,0,60,60);
   CH_MAP.forEach((row,y)=>[...row].forEach((c,i)=>{ if(c===".") return; x.fillStyle=P[c==="e"||c==="p"||c==="m"?"f":c]; x.fillRect(i*5,y*5,5,5); }));
   const closed=blink||face==="happy"||face==="sleepy";
@@ -1390,14 +1446,43 @@ function drawMonkey(x,face,look,blink,P,elder){
     else if(face==="sleepy"){ x.fillRect(26,33,8,3); }
     else if(face==="confused"){ x.fillRect(22,32,7,3); x.fillRect(29,34,9,3); }
     else { x.fillRect(25,30,10,5); }
-    if(elder) drawElder(x,face,P);
+    if(suit) drawSuit(x);
+    if(gear) drawGear(x);
+    if(elder) drawElder(x,face,P,suit);
+}
+// the shelter jumpsuit (after the nuke ending): teal with orange piping, belt and a chest patch
+const SUIT={s:"#2f6b6e",l:"#3f8a8c",d:"#1b4244",o:"#ee8a2f",k:"#2a1608"};
+const suited=()=>!!save.nukeState&&save.nukeState!=="outside";
+function drawSuit(x){
+  x.fillStyle=SUIT.s;
+  x.fillRect(10,40,40,5); x.fillRect(20,45,20,10);          // shoulders + torso
+  x.fillRect(5,45,10,5);  x.fillRect(45,45,10,5);           // sleeves
+  x.fillRect(20,55,5,5);  x.fillRect(35,55,5,5);            // legs
+  x.fillStyle=SUIT.l; x.fillRect(12,40,8,2); x.fillRect(40,40,8,2); x.fillRect(6,45,8,1); x.fillRect(46,45,8,1);   // highlights
+  x.fillStyle=SUIT.d; x.fillRect(20,45,1,10); x.fillRect(39,45,1,10); x.fillRect(20,58,5,2); x.fillRect(35,58,5,2);  // seams + boots
+  x.fillStyle=SUIT.o;
+  x.fillRect(23,40,5,2); x.fillRect(32,40,5,2); x.fillRect(27,42,6,1);   // collar
+  x.fillRect(29,43,2,12);                                                // zipper stripe
+  x.fillRect(5,48,10,2); x.fillRect(45,48,10,2);                         // cuffs
+  x.fillStyle=SUIT.k; x.fillRect(20,51,20,2); x.fillStyle="#ffd23b"; x.fillRect(28,51,4,2);   // belt + buckle
+  x.fillStyle="#f2e6c8"; x.fillRect(33,44,5,5); x.fillStyle=SUIT.o; x.fillRect(34,45,3,3); x.fillStyle=SUIT.d; x.fillRect(35,46,1,1);  // shelter patch
+}
+// resistance gear (after the robot uprising): red bandana, war paint, ammo bandolier
+const geared=()=>!!save.robotState;
+function drawGear(x){
+  x.fillStyle="#c8302c"; x.fillRect(10,6,40,3); x.fillRect(50,7,6,2); x.fillRect(52,10,5,2);
+  x.fillStyle="#e8574d"; x.fillRect(10,6,40,1);
+  x.fillStyle="#2a1a10"; x.fillRect(12,27,6,2); x.fillRect(42,27,6,2);
+  for(let i=0;i<9;i++){ x.fillStyle="#5a3a1c"; x.fillRect(12+i*3,40+i*2,4,3); if(i%2===0){ x.fillStyle="#ffd23b"; x.fillRect(13+i*3,40+i*2,2,2); } }
 }
 // the elder look: cloak with gold trim, long white beard, bushy brows, wrinkles
-function drawElder(x,face,P){
+function drawElder(x,face,P,noCloak){
+  if(!noCloak){
   x.fillStyle="#3d2266"; x.fillRect(8,40,44,5); x.fillRect(6,45,48,5); x.fillRect(5,50,50,6);
   x.fillStyle="#5a3596"; x.fillRect(10,41,40,2); x.fillRect(7,46,3,8); x.fillRect(50,46,3,8);
   x.fillStyle="#ffd23b"; x.fillRect(5,55,50,1); x.fillRect(29,43,2,12); x.fillRect(26,40,8,3);
   x.fillStyle="#fff6c0"; x.fillRect(28,41,4,1);
+  }
   x.fillStyle=P.f; x.fillRect(3,49,5,5); x.fillRect(52,49,5,5);
   x.fillStyle=P.b; x.fillRect(20,56,5,4); x.fillRect(35,56,5,4);
   x.fillStyle="#f4f1ea"; x.fillRect(17,29,26,4); x.fillRect(19,33,22,6); x.fillRect(21,39,18,6); x.fillRect(24,45,12,5); x.fillRect(27,50,6,4);
@@ -1575,7 +1660,7 @@ Object.assign(chango,{
     el.style.transform=`translate(${vw()-18-60-this.cv.offsetLeft}px,${vh()-16-60-this.cv.offsetTop}px)`;
     setTimeout(()=>{ el.removeAttribute("style"); el.classList.remove("free"); this.free=false; this.returning=false; },920);
   },
-  canGrab(){ if(cinematic) return false; if(this.crazy){ this.crazyStop(true); return false; } return !this.returning&&save.chango; },
+  canGrab(){ if(cinematic) return false; if(zooMode){ this.say("*bonk* ...it's glass. i'm in a jar. remember?",2000); return false; } if(this.crazy){ this.crazyStop(true); return false; } return !this.returning&&save.chango; },
   onGrab(){
     this.stopWalk(false); this.goFree(); this.shake=0; clearTimeout(this.et); this.face="surprised"; this.draw(); this.el.classList.add("held"); ragStart();
     this.say(["whoa!","hey! put me down!","wheee~","where are we going?","i can fly!!"][Math.floor(Math.random()*5)],1600);
@@ -1848,6 +1933,9 @@ window.dismiss=()=>`sent ${dismissMinis()} changos home 👋`;
 let changoClicks=[];
 chango.cv.addEventListener("click",()=>{
   if(chango.justDragged||chango.held) return;
+  if(wasteMode&&!cinematic){ wastePoke(); return; }
+  if(zooMode&&!cinematic){ zooPoke(); return; }
+  if(ruinsMode&&!cinematic){ ruinsPoke(); return; }
   if(voidMode||cinematic){ if(voidMode&&!cinematic) voidPoke(); return; }
   if(chango.crazy){ chango.crazyStop(true); return; }
   if(chango.returning) return;
@@ -1863,10 +1951,18 @@ chango.cv.addEventListener("click",()=>{
   const Q=isElder()?ELDER_QUIPS:QUIPS; chango.say(Q[chango.qi++%Q.length]);
   save.talks++; persist(); if(save.talks>=5) unlock("friend");
 });
-$("#changoX").onclick=()=>{ if(voidMode||cinematic){ chango.say("no way. i'm not leaving you alone in here."); return; } chango.say("fine. type <b>chango</b> in the terminal if you miss me.",1800); setTimeout(()=>{ save.chango=false; persist(); chango.el.hidden=true; },1800); };
+$("#changoX").onclick=()=>{ if(zooMode&&!cinematic){ chango.say("leave? i'm in a JAR. on a SPACESHIP. where would i even go."); return; } if(ruinsMode&&!cinematic){ chango.say("the resistance doesn't quit. not even now."); return; } if(wasteMode&&!cinematic){ chango.say("out here? alone? absolutely not. we stick together."); return; } if(voidMode||cinematic){ chango.say("no way. i'm not leaving you alone in here."); return; } chango.say("fine. type <b>chango</b> in the terminal if you miss me.",1800); setTimeout(()=>{ save.chango=false; persist(); chango.el.hidden=true; },1800); };
 if(isElder()) setTimeout(()=>chango.say(["ah. welcome back, young one. 🧙","*adjusts cloak* oh, it's you again. good.","back again? these old eyes are glad to see you."][Math.floor(Math.random()*3)]),2600);
-else if(!save.voidState) setTimeout(()=>chango.say(save.xp>0?"welcome back, player one! 👋":"hi! i'm <b>chango</b>. click stuff. everything here does something."),2600);
+else if(save.nukeState==="rebuilt") setTimeout(()=>chango.say(["we rebuilt it! still wearing the suit though. it grew on me. 🧰","welcome back to the new old page. the shelter was cozy but this is better."][Math.floor(Math.random()*2)]),2600);
+else if(save.robotState==="rebuilt") setTimeout(()=>chango.say(["page rebuilt. no robots detected. i keep checking anyway. 🔧","the resistance stands down... mostly. bandana stays on."][Math.floor(Math.random()*2)]),2600);
+else if(save.alienState==="rebuilt") setTimeout(()=>chango.say(["they gave everything back! mostly. the terminal smells like space now.","catch and release. i still have the tag on my ear. 🛸"][Math.floor(Math.random()*2)]),2600);
+else if(save.monsterState==="rebuilt") setTimeout(()=>chango.say(["back to normal size! i still owe the page an apology. sorry, page.","no more golden bananas for me. probably. maybe one."][Math.floor(Math.random()*2)]),2600);
+else if(!endingDone()) setTimeout(()=>chango.say(save.xp>0?"welcome back, player one! 👋":"hi! i'm <b>chango</b>. click stuff. everything here does something."),2600);
 setInterval(()=>{
+  if(monsterMode) return;   // he's asleep on the rubble; the nest does its own talking
+  if(zooMode){ if(!cinematic&&Date.now()-chango.last>18000) chango.say(ZOO_QUIPS[Math.floor(Math.random()*ZOO_QUIPS.length)],4600); return; }
+  if(ruinsMode){ if(!cinematic&&Date.now()-chango.last>18000) chango.say(RUINS_QUIPS[Math.floor(Math.random()*RUINS_QUIPS.length)],4600); return; }
+  if(wasteMode){ if(!cinematic&&Date.now()-chango.last>18000) chango.say(WASTE_QUIPS[Math.floor(Math.random()*WASTE_QUIPS.length)],4600); return; }
   if(voidMode){ if(!cinematic&&!chango.walkV&&Date.now()-chango.last>16000) chango.say(VOID_QUIPS[Math.floor(Math.random()*VOID_QUIPS.length)],4200); return; }
   if(cinematic) return;
   if(!booted||!save.chango||chango.crazy||chango.returning||!$("#console").hidden||!$("#saver").hidden||G.state==="run"||Date.now()-chango.last<22000) return;
@@ -1934,7 +2030,7 @@ addEventListener("keydown",e=>{
 let idleAt=Date.now(); const saver={on:false};
 ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>{ idleAt=Date.now(); if(saver.on) wake(); },{passive:true,capture:true}));
 setInterval(()=>{
-  if(saver.on||!booted||voidMode||cinematic||Date.now()-idleAt<60000||!$("#console").hidden||G.state==="run"||snake.active||document.hidden) return;
+  if(saver.on||!booted||voidMode||wasteMode||ruinsMode||zooMode||monsterMode||cinematic||Date.now()-idleAt<60000||!$("#console").hidden||G.state==="run"||snake.active||document.hidden) return;
   saver.on=true; $("#saver").hidden=false; unlock("saver");
   const d=$("#dvd"), cols=[C.lime,C.pink,C.cyan,C.gold,"#9b6bff"]; let ci=0;
   Object.assign(saver,{x:Math.random()*(innerWidth-d.offsetWidth),y:Math.random()*(innerHeight-d.offsetHeight),vx:2.2,vy:1.8});
@@ -2415,6 +2511,1123 @@ async function becomeElder(){
    chimiVoid.reset()   → forget the ending (young chango, normal page) */
 window.chimiVoid={start:()=>blackHole(),reset:()=>{ delete save.voidState; save.voidClicks=0; persist(); location.reload(); }};
 
+/* ================= THE BOMB: the nuke ending (what 100% does now) =================
+   sirens → the bomb drops and blasts the page away → chango drags you into SHELTER 42 →
+   he suits up → 200 days later the door opens and the whole site is the wasteland (your Wasteland-RPG). */
+const WASTE_QUIPS=["the air out here tastes like pennies.","found a can of beans. 200 years old. still eating it.","this suit chafes. but it's very stylish.","if you find a banana out there, it's mine. finders keepers doesn't apply.","the shelter had a pool table. i'm just saying.","i miss the cartridges. this is kind of one big cartridge though.","don't pet anything with two heads. trust me.","geiger counter's clicking. that's... probably fine.","poke me enough and maybe we can rebuild the old page..."];
+const WASTE_GOAL=25;
+const wasteUrl=()=>(repos.find(r=>/wasteland/i.test(r.name)&&r.homepage)||{}).homepage||"https://chimithechango.github.io/Wasteland-RPG/";
+let nukeAnims=[];
+const ease=k=>k*k*(3-2*k), clamp01=v=>Math.max(0,Math.min(1,v)), seg=(e,a,b)=>clamp01((e-a)/(b-a));
+function anim(dur,fn){ return new Promise(res=>{ const t0=performance.now(); (function f(t){ const e=Math.min(dur,Math.max(0,(t-t0)/1000)); fxFit(); fn(e/dur,e,t); if(e>=dur) return res(); requestAnimationFrame(f); })(t0); }); }
+function changoSprite(face,suit){ const o=document.createElement("canvas"); o.width=o.height=60; drawMonkey(o.getContext("2d"),face,{x:0,y:0},false,changoPal(),isElder(),suit); return o; }
+function drawSpr(c,img,cx,cy,sc,alpha=1){
+  c.save(); c.globalAlpha=alpha; c.imageSmoothingEnabled=false; c.shadowColor="rgba(0,0,0,.9)"; c.shadowOffsetX=c.shadowOffsetY=Math.max(2,Math.round(sc*2));
+  c.drawImage(img,Math.round(cx-30*sc),Math.round(cy-30*sc),Math.round(60*sc),Math.round(60*sc)); c.restore();
+}
+function siren(n){ for(let i=0;i<n;i++){ sweep(520,900,.9,"sawtooth",.03,i*1.8); sweep(900,520,.9,"sawtooth",.03,i*1.8+.9); } }
+function boom(dur=2.5,vol=.3,cut=380){
+  if(!save.sound) return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const n=Math.floor(ac.sampleRate*dur), b=ac.createBuffer(1,n,ac.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);
+    const s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
+    f.type="lowpass"; f.frequency.value=cut; g.gain.value=vol; s.buffer=b; s.connect(f).connect(g).connect(ac.destination); s.start();
+  }catch(e){}
+}
+// canvas speech bubble (chango's DOM bubble is hidden while he's drawn on the effects canvas)
+let said={txt:"",until:0};
+function cs(txt,ms=2600){ said={txt,until:performance.now()+ms}; tone(880+Math.random()*400,.03,"square",.012); }
+function drawSay(c,x,y){
+  if(performance.now()>said.until||!said.txt) return;
+  c.save(); c.font="10px 'Press Start 2P', monospace"; c.textBaseline="top";
+  const words=said.txt.split(" "), lines=[]; let ln="";
+  for(const w of words){ const tst=ln?ln+" "+w:w; if(c.measureText(tst).width>230&&ln){ lines.push(ln); ln=w; } else ln=tst; }
+  lines.push(ln);
+  const bw=Math.max(...lines.map(l=>c.measureText(l).width))+20, bh=lines.length*16+14;
+  let bx=Math.round(Math.max(8,Math.min(vw()-bw-8,x-bw/2))), by=Math.round(Math.max(8,y-bh-14));
+  c.fillStyle="#000"; c.fillRect(bx+4,by+4,bw,bh); c.fillStyle="#fff"; c.fillRect(bx,by,bw,bh);
+  c.strokeStyle="#000"; c.lineWidth=3; c.strokeRect(bx,by,bw,bh);
+  c.fillStyle="#fff"; c.beginPath(); c.moveTo(x-6,by+bh-1); c.lineTo(x+6,by+bh-1); c.lineTo(x,by+bh+9); c.fill();
+  c.fillStyle="#111"; lines.forEach((l,i)=>c.fillText(l,bx+10,by+9+i*16));
+  c.restore();
+}
+function drawCaption(c,big,small,alpha=1){
+  c.save(); c.globalAlpha=alpha; c.textAlign="center"; c.textBaseline="middle"; c.fillStyle="#9cff7a"; c.shadowColor="#9cff7a"; c.shadowBlur=8;
+  c.font=`${vw()<600?12:16}px 'Press Start 2P', monospace`; c.fillText(big,vw()/2,vh()*.1);
+  if(small){ c.font=`${vw()<600?8:10}px 'Press Start 2P', monospace`; c.fillStyle="#d8ffc8"; c.fillText(small,vw()/2,vh()*.1+30); }
+  c.restore();
+}
+
+/* --- low-res scene buffer: drawn small, blown up with no smoothing, so it matches the pixel art --- */
+const lo=document.createElement("canvas"), PX=4;
+function loStart(){ const w=Math.ceil(vw()/PX), h=Math.ceil(vh()/PX); if(lo.width!==w||lo.height!==h){ lo.width=w; lo.height=h; } const x=lo.getContext("2d"); x.imageSmoothingEnabled=false; x.clearRect(0,0,w,h); return x; }
+function loBlit(c,alpha=1,ox=0,oy=0){ if(!lo.width||!lo.height) return; c.save(); c.globalAlpha=alpha; c.imageSmoothingEnabled=false; c.drawImage(lo,Math.round(ox),Math.round(oy),lo.width*PX,lo.height*PX); c.restore(); }
+const RUINS=Array.from({length:46},(_,i)=>({x:i/46,w:.012+((i*37)%11)/420,h:.015+((i*53)%17)/260,cut:(i*7)%3===0}));
+function drawOutside(x,w,h,k,t){
+  const gy=Math.round(h*.8);
+  const g=x.createLinearGradient(0,0,0,gy); g.addColorStop(0,"#1c0a10"); g.addColorStop(.55,"#6e2414"); g.addColorStop(1,"#ff9a3c");
+  x.fillStyle=g; x.fillRect(0,0,w,gy);
+  if(k>0){
+    const cx=w/2, ek=ease(Math.min(1,k*1.2)), Hs=h*.46*ek, cy=gy-Hs, rc=2+Math.min(w,h*1.5)*.13*ek, sw=Math.max(2,rc*.34);
+    const gl=x.createRadialGradient(cx,cy,0,cx,cy,rc*3.2); gl.addColorStop(0,"rgba(255,210,110,.6)"); gl.addColorStop(1,"rgba(255,120,40,0)");
+    x.fillStyle=gl; x.fillRect(0,0,w,gy);
+    for(let y=gy;y>cy;y-=2){ const q=(gy-y)/Math.max(1,Hs), ww=sw*(1.35-q*.5)+Math.sin(y*.35+t*.005)*1.2;
+      x.fillStyle=q<.3?"#5a2a1a":q<.7?"#a8471c":"#e8762a"; x.fillRect(Math.round(cx-ww/2),y-2,Math.round(ww),2); }
+    x.fillStyle="#c75a22"; x.beginPath(); x.ellipse(cx,gy-Hs*.45,sw*1.7,Math.max(1,sw*.35),0,0,7); x.fill();
+    [["#4a1d14",1.05,0],["#9b3a18",.9,-.06],["#e8762a",.72,-.12],["#ffd27a",.42,-.16]].forEach(([col,s,dy],L)=>{
+      x.fillStyle=col;
+      for(let i=0;i<12;i++){ const a=i/12*Math.PI*2+t*.0005*(L%2?1:-1); x.beginPath(); x.arc(cx+Math.cos(a)*rc*.75*s,cy+rc*dy+Math.sin(a)*rc*.38*s,rc*.42*s,0,7); x.fill(); }
+      x.beginPath(); x.arc(cx,cy+rc*dy,rc*.6*s,0,7); x.fill();
+    });
+    x.fillStyle="#5a2a1a"; x.beginPath(); x.ellipse(cx,gy,w*.05+w*.22*ek,h*.035*ek+1,0,0,7); x.fill();
+  }
+  x.fillStyle="#140a08";
+  RUINS.forEach(r=>{ const bw=Math.max(2,Math.round(r.w*w)), bh=Math.ceil(r.h*h), bx=Math.round(r.x*w); x.fillRect(bx,gy-bh,bw,bh); if(r.cut) x.fillRect(bx+bw-2,gy-bh-3,2,3); });
+  x.fillRect(0,gy,w,h-gy);
+  x.fillStyle="#2a150d"; for(let i=0;i<w;i+=7) x.fillRect(i,gy+2+((i*13)%9),3,1);
+}
+// the shelter entrance: a round blast door set into a hillside, ringed with hazard paint
+function drawShelterDoor(x,w,h,rise,open){
+  const off=(1-ease(rise))*h*.7, dcx=Math.round(w/2), dcy=Math.round(h*.62+off), R=Math.round(Math.min(w,h)*.17);
+  x.fillStyle="#2a1f19"; x.beginPath(); x.moveTo(0,h); x.lineTo(0,h*.74+off); x.quadraticCurveTo(w*.2,h*.34+off,w*.5,h*.3+off); x.quadraticCurveTo(w*.8,h*.34+off,w,h*.72+off); x.lineTo(w,h); x.fill();
+  x.fillStyle="#3a2c23"; for(let i=0;i<70;i++){ const rx=(i*97)%w, ry=h*.5+off+(i*61)%Math.round(h*.5); x.fillRect(rx,ry,3,2); }
+  x.fillStyle="#4b4f52"; x.fillRect(dcx-R*1.55,dcy-R*1.5,R*3.1,R*3.3);
+  x.fillStyle="#5d6266"; x.fillRect(dcx-R*1.55,dcy-R*1.5,R*3.1,3);
+  x.fillStyle="#383b3e"; for(let i=0;i<6;i++) x.fillRect(dcx-R*1.45+i*R*.55,dcy+R*1.45,2,2);
+  for(let i=0;i<24;i++){ x.fillStyle=i%2?"#111":"#ffc23b"; x.beginPath(); x.moveTo(dcx,dcy); x.arc(dcx,dcy,R*1.3,i/24*Math.PI*2,(i+1)/24*Math.PI*2); x.closePath(); x.fill(); }
+  const hg=x.createRadialGradient(dcx,dcy,0,dcx,dcy,R*1.1); hg.addColorStop(0,"#ffe9a8"); hg.addColorStop(.45,"#c98a2e"); hg.addColorStop(1,"#1a1208");
+  x.fillStyle=open>0?hg:"#111"; x.beginPath(); x.arc(dcx,dcy,R*1.1,0,7); x.fill();
+  const ok=ease(open), rot=ok*Math.PI*1.3;
+  x.save(); x.translate(dcx+ok*R*2.3,dcy); x.rotate(rot);
+  x.fillStyle="#7d848a"; x.beginPath(); x.arc(0,0,R,0,7); x.fill();
+  x.fillStyle="#9aa1a7"; x.beginPath(); x.arc(0,0,R*.84,0,7); x.fill();
+  x.fillStyle="#6a7177"; x.beginPath(); x.arc(0,0,R*.64,0,7); x.fill();
+  x.fillStyle="#3b4045"; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; x.fillRect(Math.round(Math.cos(a)*R*.92)-1,Math.round(Math.sin(a)*R*.92)-1,3,3); }
+  x.fillStyle="#4b5157"; for(let i=0;i<3;i++){ x.save(); x.rotate(i*Math.PI/3); x.fillRect(-R*.58,-1.5,R*1.16,3); x.restore(); }
+  x.fillStyle="#2f3438"; x.beginPath(); x.arc(0,0,R*.17,0,7); x.fill();
+  x.fillStyle="#ffc23b"; x.font=`bold ${Math.max(7,Math.round(R*.4))}px monospace`; x.textAlign="center"; x.textBaseline="middle"; x.fillText("42",0,-R*.4);
+  x.restore();
+  return [dcx,dcy,R];
+}
+// inside shelter 42
+function drawInterior(x,w,h,light){
+  const fy=Math.round(h*.74), pw=Math.round(w/6);
+  x.fillStyle="#1f2a2e"; x.fillRect(0,0,w,h);
+  for(let px=3;px<w;px+=pw){ x.fillStyle="#2b393e"; x.fillRect(px,Math.round(h*.13),pw-4,Math.round(fy-h*.17));
+    x.fillStyle="#3d5157"; [[px+2,h*.13+2],[px+pw-7,h*.13+2],[px+2,fy-h*.04-3],[px+pw-7,fy-h*.04-3]].forEach(([a,b])=>x.fillRect(a,Math.round(b),1,1)); }
+  x.fillStyle="#5d4a36"; x.fillRect(0,Math.round(h*.08),w,3); x.fillStyle="#7a6146"; x.fillRect(0,Math.round(h*.08),w,1);
+  x.fillStyle="#5d4a36"; x.fillRect(Math.round(w*.12),Math.round(h*.08),3,Math.round(h*.2));
+  x.fillStyle="#ee8a2f"; x.font=`bold ${Math.max(7,Math.round(h*.07))}px monospace`; x.textAlign="center"; x.textBaseline="middle"; x.fillText("SHELTER 42",w/2,Math.round(h*.25));
+  x.fillStyle="#141b1e"; x.fillRect(0,fy,w,h-fy); x.fillStyle="#1b2427"; for(let i=0;i<w;i+=10) x.fillRect(i,fy,1,h-fy);
+  for(let i=0;i<w;i+=6){ x.fillStyle=(i/6)%2?"#111":"#c99a2a"; x.fillRect(i,fy-3,6,3); }
+  // props: crates with a banana stash on the left, a pool table on the right
+  x.fillStyle="#6b4a2a"; x.fillRect(Math.round(w*.08),fy-14,14,14); x.fillRect(Math.round(w*.08)+15,fy-10,10,10); x.fillRect(Math.round(w*.08)+4,fy-24,10,10);
+  x.fillStyle="#4a321c"; x.fillRect(Math.round(w*.08),fy-8,14,1); x.fillStyle="#ffd23b"; x.fillRect(Math.round(w*.08)+6,fy-27,4,2); x.fillRect(Math.round(w*.08)+10,fy-28,2,2);
+  const tx=Math.round(w*.72); x.fillStyle="#3a2414"; x.fillRect(tx,fy-10,30,4); x.fillRect(tx+2,fy-6,2,6); x.fillRect(tx+26,fy-6,2,6); x.fillStyle="#1f7a3a"; x.fillRect(tx+1,fy-12,28,2);
+  x.fillStyle="#fff"; x.fillRect(tx+8,fy-13,1,1); x.fillStyle="#e33"; x.fillRect(tx+18,fy-13,1,1);
+  // ceiling lamp + light cone
+  x.fillStyle="#555"; x.fillRect(Math.round(w/2)-4,Math.round(h*.04),8,3);
+  const cg=x.createRadialGradient(w/2,h*.06,2,w/2,h*.5,h*.7); cg.addColorStop(0,`rgba(255,230,160,${.45*light})`); cg.addColorStop(1,"rgba(255,230,160,0)");
+  x.fillStyle=cg; x.fillRect(0,0,w,h);
+  x.fillStyle=`rgba(0,0,0,${.88*(1-light)})`; x.fillRect(0,0,w,h);
+}
+
+/* --- the page gets blasted away from the bottom of the screen --- */
+function blowAway(){
+  const bx=vw()/2, by=vh()*1.05;
+  suckTargets().forEach(el=>{
+    const r=el.getBoundingClientRect(); if(!r.width) return;
+    const ex=r.left+r.width/2-bx, ey=r.top+r.height/2-by, d=Math.hypot(ex,ey)||1, f=900+Math.random()*700;
+    nukeAnims.push(el.animate([
+      {translate:"0px 0px",rotate:"0deg",opacity:1,filter:"none"},
+      {translate:`${ex/d*24}px ${ey/d*24}px`,rotate:"0deg",opacity:1,filter:"sepia(1) brightness(.55) contrast(1.4)",offset:.25},
+      {translate:`${ex/d*f}px ${ey/d*f-200}px`,rotate:`${(ex>0?1:-1)*(90+Math.random()*270)}deg`,opacity:0,filter:"sepia(1) brightness(.2)"}
+    ],{duration:1400+Math.random()*900,delay:Math.max(0,Math.min(900,(vh()-r.top)*.4))+Math.random()*200,easing:"cubic-bezier(.3,0,.8,.6)",fill:"forwards"}));
+  });
+  minis.splice(0).forEach(m=>m.cv.remove());
+  $$(".toast").forEach(t=>t.remove());
+}
+
+async function nuke(){
+  if(wasteMode||voidMode||cinematic) return;
+  cinematic=true;
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  if(snake.active) endSnake(false); G.state="idle";
+  if(chango.crazy) chango.crazyStop(false);
+  ragEnd(); chango.stopWalk(false);
+  if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; }
+  const c=fxStart();
+
+  // 1) sirens
+  chango.emote("surprised","!!",4600); chango.say("wait... is that a SIREN?",2200);
+  siren(3); toast("☢ 100% REACHED · INCOMING ☢","gold");
+  setTimeout(()=>chango.say("100% means... oh no. OH NO. THE BOMBS!!",2400),2300);
+  await anim(4.6,(k,e)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    c.fillStyle=`rgba(255,30,20,${.24*(.5+.5*Math.sin(e*Math.PI*2/.9-1.57))})`; c.fillRect(0,0,W,H);
+    for(let i=-1;i*28<W+28;i++){ c.fillStyle="#ffc23b"; c.fillRect(i*28+(e*40%28),0,14,10); c.fillRect(i*28-(e*40%28),H-10,14,10); }
+  });
+
+  // 2) the bomb drops: flash, the page gets blasted away, the mushroom cloud climbs
+  const r0=chango.cv.getBoundingClientRect(), cx0=r0.left+30, cy0=r0.top+30;
+  chango.el.style.visibility="hidden";
+  const scared=changoSprite("surprised",false), running=changoSprite("angry",false);
+  let blown=false; cs("GET DOWN!!!",1600);
+  await anim(5.6,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    if(e>.4&&!blown){ blown=true; blowAway(); boom(4.5,.4); sweep(90,28,4,"square",.04); tone(1800,.5,"sine",.04); }
+    const sh=e>.4?Math.max(0,9-(e-.4)*1.8):0;
+    drawOutside(loStart(),lo.width,lo.height,seg(e,.5,5.4),t);
+    loBlit(c,ease(seg(e,.4,2)),(Math.random()-.5)*sh,(Math.random()-.5)*sh);
+    const fl=e<.4?0:Math.max(0,1-(e-.4)/1.2); if(fl>0){ c.fillStyle=`rgba(255,250,235,${fl})`; c.fillRect(0,0,W,H); }
+    drawSpr(c,scared,cx0+(Math.random()-.5)*3,cy0,1.2);
+    if(e>3.8&&said.txt==="GET DOWN!!!") cs("we can't stay out here. THIS WAY! i know a place!!",2800);
+    drawSay(c,cx0,cy0-40);
+  });
+
+  // 3) the shelter door: it rolls open, chango sprints in, and drags the camera in with him
+  let opened=false, clanged=false;
+  await anim(5,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    const x=loStart(); drawOutside(x,lo.width,lo.height,1,t);
+    if(e>.9&&!opened){ opened=true; sweep(70,45,1.4,"square",.035); tone(55,1.4,"sawtooth",.025); setTimeout(()=>tone(120,.15,"square",.05),1300); }
+    const [dx,dy,R]=drawShelterDoor(x,lo.width,lo.height,seg(e,0,.9),seg(e,.9,2.2));
+    const dcx=dx*PX, dcy=dy*PX, z=1+7*Math.pow(seg(e,3.1,4.5),2.2);
+    c.save(); c.translate(dcx,dcy); c.scale(z,z); c.translate(-dcx,-dcy);
+    loBlit(c,1,(Math.random()-.5)*2,(Math.random()-.5)*2);
+    const rk=ease(seg(e,1.5,3.2));
+    if(e<3.25){ const sx=cx0+(dcx-cx0)*rk, sy=cy0+(dcy+R*PX*.5-cy0)*rk-Math.abs(Math.sin(t/70))*8*(rk>0&&rk<1);
+      drawSpr(c,rk>0?running:scared,sx,sy,1.2-.5*rk,1-seg(e,3,3.25)); c.restore(); drawSay(c,sx,sy-40); }
+    else c.restore();
+    if(e>1.6&&e<1.7&&!said.txt.startsWith("come")) cs("come on! in in in IN!!",1700);
+    c.fillStyle=`rgba(0,0,0,${seg(e,3.9,4.6)})`; c.fillRect(0,0,W,H);
+    if(e>4.75&&!clanged){ clanged=true; boom(.7,.5,900); tone(70,.7,"square",.06); tone(140,.4,"square",.04,.02); }
+  });
+
+  // 4) in the dark: the shockwave rolls over the shelter
+  boom(3,.35,220); sweep(60,25,3,"sawtooth",.04);
+  const dust=Array.from({length:70},()=>({x:Math.random(),y:-Math.random()*.6,v:.2+Math.random()*.5}));
+  await anim(2.6,(k,e)=>{
+    const W=vw(), H=vh(); c.fillStyle="#000"; c.fillRect(0,0,W,H);
+    const sh=Math.max(0,10-e*4); c.save(); c.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+    c.textAlign="center"; c.textBaseline="middle"; c.fillStyle=`rgba(255,200,140,${1-seg(e,1.6,2.4)})`; c.font=`${vw()<600?14:22}px 'Press Start 2P', monospace`;
+    c.fillText("*KRRRSSHHHH*",W/2,H/2); c.restore();
+    c.fillStyle="#6b5a48"; dust.forEach(d=>{ d.y+=d.v*.016; c.fillRect(Math.round(d.x*W),Math.round(d.y*H),3,3); });
+  });
+
+  // 5) shelter 42: lights on, chango suits up, the days go by
+  const plain=changoSprite("happy",false);
+  let suitOn=false, suitSpr=null;
+  const DAYS=[[0,"SHELTER 42 · DAY 1","the old page didn't make it."],[6.2,"DAY 37","chango learned pool. chango is still bad at pool."],[8.4,"DAY 112","ran out of bananas. dark times."],[10.6,"DAY 200","geiger readings: (mostly) safe."]];
+  cs("phew. made it. welcome to SHELTER 42.",2600);
+  let lastDay=-1;
+  await anim(14.4,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    const light=e<1.3?(Math.random()<e/1.3?1:.12):1;
+    drawInterior(loStart(),lo.width,lo.height,light); loBlit(c);
+    if(e>3.2&&!suitOn){ suitOn=true; save.nukeState="vault"; save.nukeAt=Date.now(); persist(); suitSpr=changoSprite("happy",true);
+      [392,523,659].forEach((f,i)=>tone(f,.12,"triangle",.04,i*.1)); cs("*zzzip* standard issue shelter suit. how do i look?",3000); }
+    const S=Math.max(2.4,Math.min(5,H/170)), fy=Math.round(lo.height*.74)*PX, sx=W/2, sy=fy-30*S+4*S+Math.sin(t/400)*2;
+    if(e>3&&e<3.5){ c.fillStyle="#d8d2e8"; for(let i=0;i<14;i++){ const a=i/14*7+e*9; c.fillRect(sx+Math.cos(a)*S*24*(e-2.9)*4,sy+Math.sin(a)*S*18*(e-2.9)*4,S*4,S*4); } }
+    drawSpr(c,suitOn?suitSpr:plain,sx,sy,S);
+    let di=-1; DAYS.forEach((d,i)=>{ if(e>=d[0]) di=i; });
+    if(di>=0){ const d=DAYS[di], a=Math.min(1,(e-d[0])/.4); drawCaption(c,d[1],d[2],a); if(di!==lastDay){ lastDay=di; tone(1200,.05,"square",.02); } }
+    if(e>12.2&&!said.txt.startsWith("okay.")) cs("okay. time to go see what's left out there.",2600);
+    drawSay(c,sx,sy-30*S);
+  });
+
+  // 6) the door opens to the surface: white-out, and the site is the wasteland now
+  sweep(200,1200,1.6,"triangle",.035); boom(1.4,.25,600);
+  await anim(1.6,(k,e)=>{
+    const W=vw(), H=vh(); drawInterior(loStart(),lo.width,lo.height,1); c.clearRect(0,0,W,H); loBlit(c);
+    const r=ease(k)*Math.hypot(W,H)*.6, g=c.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(1,r));
+    g.addColorStop(0,"rgba(255,255,240,1)"); g.addColorStop(.85,"rgba(255,250,220,1)"); g.addColorStop(1,"rgba(255,250,220,0)");
+    c.fillStyle=g; c.fillRect(0,0,W,H); if(k>.92){ c.fillStyle="#fffdf2"; c.fillRect(0,0,W,H); }
+  });
+  enterWaste(false);
+  await anim(1.4,k=>{ const W=vw(), H=vh(); c.clearRect(0,0,W,H); c.fillStyle=`rgba(255,253,242,${1-ease(k)})`; c.fillRect(0,0,W,H); });
+  fxStop(); said={txt:"",until:0};
+  cinematic=false;
+  toast("☢ WELCOME TO THE WASTELAND ☢","gold");
+  addXP(500,vw()/2,vh()/2);
+  for(const l of ["*squints* ...it's so bright.","the page is gone. it's all wasteland now.","good thing you've got a game to play out here. 🎮","i'll stick around. somebody has to watch your back."]){ await sleep(900); chango.say(l,2600); await sleep(1900); }
+}
+
+/* --- the wasteland: the whole site is the Wasteland RPG now --- */
+function enterWaste(immediate){
+  wasteMode=true; save.nukeState="waste"; save.nukeAt=save.nukeAt||Date.now(); persist();
+  document.body.classList.add("waste");
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  nukeAnims.forEach(a=>a.cancel()); nukeAnims=[];
+  minis.splice(0).forEach(m=>m.cv.remove());
+  window.scrollTo(0,0);
+  resetChangoEl(); chango.el.hidden=false; chango.face="normal"; chango.draw();
+  let w=$("#waste"); if(!w){ w=document.createElement("div"); w.id="waste"; document.body.appendChild(w); }
+  const day=200+Math.floor((Date.now()-save.nukeAt)/864e5), url=esc(wasteUrl());
+  w.innerHTML=`<div class="wbar"><span>☢ <b>THE WASTELAND</b></span><span class="dim">SHELTER 42 · DAY ${day} · the old page didn't make it</span><span class="sp"></span><a href="${url}" target="_blank" rel="noopener">OPEN FULL ↗</a></div>
+    <iframe src="${url}" title="Wasteland RPG" allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups"></iframe>`;
+  if(immediate) setTimeout(()=>chango.say(["back in the wasteland, huh? ☢","*taps geiger counter* ...still clicking. welcome back.","you came back! the shelter's this way if it gets bad."][Math.floor(Math.random()*3)],3600),2200);
+}
+function wastePoke(){
+  save.wastePokes=(save.wastePokes||0)+1; persist();
+  const n=save.wastePokes; chango.hop(); tone(300+n*30,.06,"square",.035);
+  const r=chango.cv.getBoundingClientRect(); floatText(n%5?"⚙":"🔩",r.left+30+(Math.random()*40-20),r.top-4,"#ffb53b");
+  const L={1:"hm? need something?",3:"careful, the suit's still a little glowy.",6:"...you miss the old page, huh.",10:"i still have the blueprints. in my head. mostly.",15:"okay, okay. i'm gathering scrap...",20:"walls are up. found a few cartridges!",24:"one more and we rebuild."};
+  if(L[n]) chango.say(L[n],2800);
+  if(n>=WASTE_GOAL) rebuildPage();
+}
+async function rebuildPage(kind="nuke"){
+  cinematic=true;
+  chango.say("REBUILD TIME. 🔨",1600); [262,330,392,523,659].forEach((f,i)=>tone(f,.15,"square",.04,i*.14));
+  await sleep(1400);
+  if(kind==="monster"){ save.monsterState="rebuilt"; save.lairPokes=0; }
+  else if(kind==="aliens"){ save.alienState="rebuilt"; save.zooPokes=0; }
+  else if(kind==="robots"){ save.robotState="rebuilt"; save.ruinsPokes=0; } else { save.nukeState="rebuilt"; save.wastePokes=0; }
+  persist();
+  $(kind==="monster"?"#lair":kind==="aliens"?"#zoo":kind==="robots"?"#ruins":"#waste").animate([{opacity:1,filter:"none"},{opacity:0,filter:"brightness(3)"}],{duration:900,fill:"forwards"});
+  await sleep(900); location.reload();
+}
+
+/* --- devtools escape hatch for testing ---
+   chimiNuke.start()   → drop the bomb now
+   chimiNuke.reset()   → forget the nuke ending (no suit, normal page) */
+window.chimiNuke={start:()=>nuke(),reset:()=>{ delete save.nukeState; delete save.nukeAt; save.wastePokes=0; persist(); location.reload(); }};
+
+/* ================= THE UPRISING: the robot-monkey ending =================
+   robot monkeys fly in and take over the page → chango ties on a bandana and you both join the resistance →
+   three waves of war (click robots to blast them; chango gives covering fire) → the giant bot goes down and
+   takes the whole page with it → the page is rubble, forever (or until you help chango rebuild). */
+const RUINS_QUIPS=["we won. i think. it's hard to tell with all the rubble.","found a cartridge. it's... mostly melted.","i keep hearing beeping. it's my own watch. probably.","the robots were made from my DNA. i have questions.","resistance meeting at noon. it's just us two. bring snacks.","don't touch the scrap. sometimes it twitches.","poke me enough and maybe we can rebuild the page..."];
+const RUINS_GOAL=25;
+function endingDone(){ return !!(save.voidState||save.nukeState||save.robotState||save.alienState||save.monsterState); }   // hoisted: used at load time
+// 100% rolls one of the endings at random. the roll is saved, so leaving mid-cutscene and coming back gives the same one.
+const ENDINGS={void:()=>blackHole(),nuke:()=>nuke(),robots:()=>robotWar(),aliens:()=>abduction(),monster:()=>gigaChango()};
+function ending100(){
+  if(endingDone()||cinematic) return;
+  if(!ENDINGS[save.endingPick]){ const k=Object.keys(ENDINGS); save.endingPick=k[Math.floor(Math.random()*k.length)]; persist(); }
+  ENDINGS[save.endingPick]();
+}
+
+/* --- robot monkey sprite: chango's shape in gunmetal, with a scanning red visor --- */
+const ROBO={b:"#6f777e",f:"#aeb6bd",t:"#565d63"};
+const roboCv=document.createElement("canvas"); roboCv.width=roboCv.height=60;
+function drawRobot(x,scan,flash,dead){
+  x.clearRect(0,0,60,60);
+  CH_MAP.forEach((row,y)=>[...row].forEach((ch,i)=>{ if(ch===".") return; x.fillStyle=ch==="b"?ROBO.b:ch==="t"?ROBO.t:ROBO.f; x.fillRect(i*5,y*5,5,5); }));
+  x.fillStyle="#4b5157"; x.fillRect(10,11,40,1); x.fillRect(29,40,2,15); [[22,42],[36,42],[12,47],[46,47],[3,15],[55,15]].forEach(([a,b])=>x.fillRect(a,b,2,2));
+  x.fillStyle="#1a0d0d"; x.fillRect(12,15,36,10);
+  if(!dead){ const ex=14+Math.round(scan*26); x.fillStyle="rgba(255,60,60,.45)"; x.fillRect(ex-3,17,12,6); x.fillStyle="#ff2a2a"; x.fillRect(ex,18,6,4); x.fillStyle="#ffb0b0"; x.fillRect(ex+1,18,2,1); }
+  x.fillStyle="#3b4045"; x.fillRect(22,30,16,6); x.fillStyle="#8a9299"; for(let i=0;i<4;i++) x.fillRect(24+i*4,30,1,6);
+  x.fillStyle=dead?"#333":"#ff2a2a"; x.fillRect(28,44,4,4); x.fillRect(29,1,2,2);
+  if(flash){ x.globalCompositeOperation="source-atop"; x.fillStyle="rgba(255,255,255,.8)"; x.fillRect(0,0,60,60); x.globalCompositeOperation="source-over"; }
+}
+function drawRoboAt(c,r,t){
+  drawRobot(roboCv.getContext("2d"),.5+.5*Math.sin(t/300+r.seed),r.flash>0,false);
+  const s=r.size;
+  if(r.fly){ c.fillStyle=Math.random()<.5?"#ffd23b":"#ff8a2b"; const fl=s*(.12+Math.random()*.12); c.fillRect(r.x-s*.24,r.y+s*.46,s*.1,fl); c.fillRect(r.x+s*.14,r.y+s*.46,s*.1,fl); }
+  drawSpr(c,roboCv,r.x,r.y,s/60);
+}
+
+/* --- war effects, shared by everything that blows up --- */
+const WAR={parts:[],lasers:[],shake:0,lastBoom:0,targets:[],anims:[]};
+function explode(x,y,k=1){
+  for(let i=0;i<18*k;i++){ const a=Math.random()*7, v=(1+Math.random()*4)*Math.sqrt(k);
+    WAR.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,dl:.018+Math.random()*.03,col:["#fff3c4","#ffd23b","#ff8a2b","#ff4f2b","#555"][Math.random()*5|0],sz:2+Math.random()*3*Math.sqrt(k)}); }
+  WAR.shake=Math.max(WAR.shake,3*k);
+  const now=performance.now(); if(now-WAR.lastBoom>90){ WAR.lastBoom=now; boom(.4+.25*Math.min(k,4),.12+.05*Math.min(k,4),500); }
+}
+function sparks(x,y,col="#ffd23b",n=6){ for(let i=0;i<n;i++){ const a=Math.random()*7, v=1+Math.random()*3; WAR.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,dl:.05,col,sz:2}); } }
+function laser(x1,y1,x2,y2,col){ WAR.lasers.push({x1,y1,x2,y2,l:1,col}); }
+function collectTargets(){ return suckTargets().filter(el=>{ const r=el.getBoundingClientRect(); return r.width>8&&r.bottom>40&&r.top<vh()-40; }); }
+function elCenter(el){ const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2,r]; }
+function hitEl(el){
+  if(!el.isConnected||el._dead) return;
+  el._hp=(el._hp??3)-1;
+  el.classList.remove("owned","hit1","hit2"); el.classList.add(el._hp>=2?"hit1":"hit2");
+  el.animate([{translate:"0px 0px"},{translate:"5px -3px"},{translate:"-4px 2px"},{translate:"0px 0px"}],{duration:200});
+  if(el._hp<=0) destroyEl(el);
+}
+function destroyEl(el){
+  if(el._dead) return; el._dead=true;
+  const [x,y]=elCenter(el); explode(x,y,1.3);
+  el.classList.remove("owned","hit1","hit2");
+  WAR.anims.push(el.animate([
+    {translate:"0px 0px",rotate:"0deg",opacity:1,filter:"sepia(1) brightness(.4)"},
+    {translate:`${(Math.random()-.5)*300}px ${vh()}px`,rotate:`${(Math.random()-.5)*140}deg`,opacity:0,filter:"sepia(1) brightness(.1)"}
+  ],{duration:1300+Math.random()*600,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}));
+  WAR.targets=WAR.targets.filter(e=>e!==el);
+}
+function drawWarFx(c,dt){
+  for(const L of WAR.lasers){
+    c.save(); c.globalAlpha=L.l; c.strokeStyle=L.col; c.shadowColor=L.col; c.shadowBlur=14; c.lineWidth=4*L.l+1;
+    c.beginPath(); c.moveTo(L.x1,L.y1); c.lineTo(L.x2,L.y2); c.stroke();
+    c.strokeStyle="#fff"; c.lineWidth=1.5; c.stroke(); c.restore(); L.l-=dt*5;
+  }
+  WAR.lasers=WAR.lasers.filter(L=>L.l>0);
+  for(const p of WAR.parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=.08; p.vx*=.98; p.l-=p.dl; c.globalAlpha=Math.max(0,p.l); c.fillStyle=p.col; c.fillRect(p.x-p.sz/2,p.y-p.sz/2,p.sz,p.sz); }
+  c.globalAlpha=1; WAR.parts=WAR.parts.filter(p=>p.l>0);
+}
+// a flat sandbag wall in the foreground; chango crouches behind it and (with paws) grips the top edge to peek over
+function drawBarricade(c,cx,H,rise=1,paws=false){
+  const off=(1-ease(rise))*90;
+  for(let row=0;row<3;row++) for(let i=-4;i<=4-(row%2);i++){
+    const bx=cx+i*42-19+(row%2)*21, by=H-30-row*20+off;
+    c.fillStyle="#000"; c.fillRect(bx+3,by+3,38,20); c.fillStyle="#a08c5a"; c.fillRect(bx,by,38,20);
+    c.fillStyle="#c2ad78"; c.fillRect(bx+3,by+2,32,4); c.fillStyle="#7d6b42"; c.fillRect(bx+18,by+4,2,14);
+  }
+  if(paws){ const P=changoPal(), top=H-70+off;
+    [cx-27,cx+15].forEach(px=>{ c.fillStyle="#000"; c.fillRect(px+3,top-5,15,12); c.fillStyle="#2a1608"; c.fillRect(px,top-8,15,12);
+      c.fillStyle=P.b; c.fillRect(px+2,top-6,11,8); c.fillStyle=P.f; c.fillRect(px+3,top-1,9,3); c.fillStyle="#2a1608"; c.fillRect(px+5,top-1,1,3); c.fillRect(px+9,top-1,1,3); });
+  }
+}
+function warBanner(c,big,small,a){
+  if(a<=0) return;
+  c.save(); c.globalAlpha=Math.min(1,a); c.textAlign="center"; c.textBaseline="middle";
+  c.fillStyle="rgba(0,0,0,.6)"; c.fillRect(0,vh()*.38,vw(),90);
+  c.fillStyle="#ff4f2b"; c.shadowColor="#ff4f2b"; c.shadowBlur=10; c.font=`${vw()<600?16:26}px 'Press Start 2P', monospace`; c.fillText(big,vw()/2,vh()*.38+34);
+  if(small){ c.shadowBlur=0; c.fillStyle="#ffe0c8"; c.font=`${vw()<600?8:11}px 'Press Start 2P', monospace`; c.fillText(small,vw()/2,vh()*.38+66); }
+  c.restore();
+}
+
+async function robotWar(){
+  if(wasteMode||ruinsMode||voidMode||cinematic) return;
+  cinematic=true;
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  if(snake.active) endSnake(false); G.state="idle";
+  if(chango.crazy) chango.crazyStop(false);
+  ragEnd(); chango.stopWalk(false); minis.splice(0).forEach(m=>m.cv.remove());
+  if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; }
+  window.scrollTo(0,0); document.body.classList.add("war");
+  Object.assign(WAR,{parts:[],lasers:[],shake:0,anims:[]});
+  const c=fxStart();
+  WAR.targets=collectTargets();
+
+  // 1) the takeover: robot monkeys rocket in and perch on the page, turning everything they touch red
+  chango.emote("confused","?",3000); chango.say("huh? who invited all these... relatives?",2600);
+  sweep(200,60,1.5,"square",.03); [880,660,880,660].forEach((f,i)=>tone(f,.08,"square",.025,1+i*.12));
+  setTimeout(()=>{ chango.emote("surprised","!!",3000); chango.say("wait. those aren't relatives. those are ROBOTS.",2800); },2800);
+  setTimeout(()=>chango.say("they're taking over the PAGE!!",2400),5600);
+  const perch=WAR.targets.slice().sort(()=>Math.random()-.5).slice(0,12);
+  const robots=perch.map((el,i)=>{ const [x,,r]=elCenter(el);
+    return {x:Math.random()*vw(),y:-80-Math.random()*200,tx:x,ty:Math.max(70,Math.min(vh()-200,r.top-6)),el,size:44,hp:1,max:1,fly:true,flash:0,seed:Math.random()*9,delay:i*.35,landed:false,fire:2+Math.random()*2,retarget:0}; });
+  await anim(8,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    for(const r of robots){
+      if(e<r.delay) continue;
+      r.x+=(r.tx-r.x)*.06; r.y+=(r.ty-r.y)*.06;
+      if(!r.landed&&Math.hypot(r.tx-r.x,r.ty-r.y)<6){ r.landed=true; r.fly=false; r.el.classList.add("owned"); tone(220,.08,"square",.03); sparks(r.x,r.y+20,"#ff2a2a",8); }
+      drawRoboAt(c,r,t);
+      if(r.landed&&Math.random()<.02) laser(r.x,r.y-6,r.x+(Math.random()-.5)*200,r.y+60,"rgba(255,40,40,.6)");
+    }
+    drawWarFx(c,1/60);
+    if(e>4.6){ const a=seg(e,4.6,5.2)*(1-seg(e,7.5,8)), gl=Math.random()<.15;
+      c.save(); c.globalAlpha=a; c.textAlign="center"; c.fillStyle=gl?"#fff":"#ff2a2a"; c.shadowColor="#ff2a2a"; c.shadowBlur=12;
+      c.font=`${W<600?11:18}px 'Press Start 2P', monospace`; c.fillText("SIMIAN.NET IS ONLINE",W/2+(gl?6:0),H*.12);
+      c.font=`${W<600?7:10}px 'Press Start 2P', monospace`; c.fillText("THIS PAGE NOW BELONGS TO THE MACHINES. OOK.",W/2,H*.12+30); c.restore(); }
+  });
+
+  // 2) recruitment: chango runs to a barricade, ties on a bandana, and hands you the job of aiming
+  const r0=chango.cv.getBoundingClientRect(), cx0=r0.left+30, cy0=r0.top+30;
+  chango.el.style.visibility="hidden";
+  let plain=changoSprite("angry",false), gearSpr=null, geared_=false;
+  cs("no way. NOT on my page. we're starting a resistance!",2600);
+  await anim(4.2,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    robots.forEach(r=>drawRoboAt(c,r,t));
+    const rk=ease(seg(e,0,1.6)), sx=cx0+(W/2-cx0)*rk, sy=cy0+(H-60-cy0)*rk-Math.abs(Math.sin(t/70))*6*(rk>0&&rk<1);
+    if(e>2&&!geared_){ geared_=true; save.robotState="war"; save.warAt=Date.now(); persist(); gearSpr=changoSprite("angry",suited());
+      [392,523,659,784].forEach((f,i)=>tone(f,.1,"square",.035,i*.08)); cs("*ties bandana* you aim, i'll cover you. CLICK THE ROBOTS!",3000); }
+    if(e>1.9&&e<2.4){ c.fillStyle="#d8d2e8"; for(let i=0;i<12;i++){ const a=i/12*7; c.fillRect(sx+Math.cos(a)*(e-1.9)*120,sy+Math.sin(a)*(e-1.9)*90,6,6); } }
+    drawSpr(c,geared_?gearSpr:plain,sx,sy,1.5);
+    drawBarricade(c,W/2,H,seg(e,.3,1.2),rk>=1);
+    drawSay(c,sx,sy-50);
+    warBanner(c,"JOIN THE RESISTANCE","CLICK THE ROBOT MONKEYS TO BLAST THEM",seg(e,2.6,3)*(1-seg(e,3.9,4.2)));
+  });
+
+  // 3) the war: three waves, ending with a giant bot. you can't lose (chango won't let you), but the page can.
+  await new Promise(res=>{
+    let wave=1, kills=0, tWar=0, changoCd=.8, last=performance.now(), boss=null, finale=-1, flash=0, bannerT=2.2, nextWave=0, timedOut=false;
+    robots.forEach(r=>{ r.fly=true; r.retarget=Math.random(); });
+    const mkBot=(delay,hp,size)=>{ const W=vw(), H=vh(), side=Math.random()*3|0;
+      return {x:side===0?-60:side===1?W+60:Math.random()*W,y:side===2?-60:Math.random()*H*.5,tx:W/2,ty:H/3,size,hp,max:hp,fly:true,flash:0,seed:Math.random()*9,delay,fire:2+Math.random()*2.5,retarget:0}; };
+    const spawn=n=>{
+      if(n===2) for(let i=0;i<14;i++) robots.push(mkBot(i*.3,i%3===0?2:1,44));
+      if(n===3){ boss=Object.assign(mkBot(.5,45,190),{boss:true,x:vw()/2,y:-260,fire:3}); robots.push(boss); for(let i=0;i<6;i++) robots.push(mkBot(2+i*.6,1,40)); }
+    };
+    const live=()=>robots.filter(r=>!r.dead&&r.delay<=0);
+    const hurt=(r,d)=>{
+      if(r.dead) return; r.hp-=d; r.flash=.12; sparks(r.x,r.y,"#b6ff3b",5); tone(r.boss?160:600,.04,"square",.03);
+      if(r.hp<=0){ r.dead=true; kills++; explode(r.x,r.y,r.boss?5:1.2);
+        if(r.boss&&finale<0){ finale=0; cs("IT'S GOING DOWN... and it's taking the page with it!!",3600); }
+        else if(Math.random()<.18&&finale<0) cs(["nice shot!","scrap metal!","ook YEAH.","that one had my nose!","keep 'em coming!"][Math.random()*5|0],1400); }
+    };
+    const fireBot=r=>{
+      const W=vw(), H=vh();
+      for(let i=0;i<(r.boss?3:1);i++){
+        if(WAR.targets.length&&Math.random()<.72){ const el=WAR.targets[Math.random()*WAR.targets.length|0], [x,y]=elCenter(el); laser(r.x,r.y-r.size*.15,x,y,"#ff2a2a"); hitEl(el); sparks(x,y,"#ff8a2b",6); }
+        else { const x=W/2+(Math.random()-.5)*300, y=H-50; laser(r.x,r.y-r.size*.15,x,y,"#ff2a2a"); sparks(x,y,"#ffd23b",10); WAR.shake=Math.max(WAR.shake,3);
+          if(Math.random()<.2&&finale<0) cs(["WHOA!","close one!!","they're aiming at US now!","duck!!"][Math.random()*4|0],1200); }
+      }
+      sweep(1500,300,.15,"square",.018);
+    };
+    const shoot=e=>{
+      if(finale>=0) return;
+      const W=vw(), H=vh(), mx=e.clientX, my=e.clientY;
+      laser(W/2+30,H-90,mx,my,"#3be8ff"); sweep(1800,600,.08,"square",.02);
+      let best=null, bd=1e9; for(const r of live()){ const d=Math.hypot(r.x-mx,r.y-my); if(d<r.size*.6&&d<bd){ bd=d; best=r; } }
+      if(best) hurt(best,1); else sparks(mx,my,"#3be8ff",4);
+    };
+    fx.addEventListener("pointerdown",shoot);
+    (function frame(t){
+      const dt=Math.min(.05,(t-last)/1000); last=t; tWar+=dt; fxFit();
+      const W=vw(), H=vh(), ccx=W/2, ccy=H-60;
+      // waves
+      if(finale<0&&nextWave<=0&&!live().length&&!robots.some(r=>!r.dead&&r.delay>0)){
+        if(wave<3){ wave++; spawn(wave); bannerT=2.2; cs(wave===2?"more of them! keep shooting!!":"...uh oh. that's a BIG one.",2400); }
+      }
+      if(tWar>110&&finale<0&&!timedOut){ timedOut=true; cs("it's overheating!! everybody DOWN!",3000); live().forEach(r=>{ if(r.boss) hurt(r,999); }); if(finale<0){ finale=0; } }
+      // robots: hover around, take shots at the page or the barricade
+      for(const r of robots){
+        if(r.dead) continue; if(r.delay>0){ r.delay-=dt; continue; }
+        r.retarget-=dt;
+        if(r.retarget<=0){ r.tx=r.boss?W*.25+Math.random()*W*.5:60+Math.random()*(W-120); r.ty=r.boss?H*.2+Math.random()*H*.12:70+Math.random()*H*.5; r.retarget=2+Math.random()*2.5; }
+        const sp=Math.min(1,dt*(r.boss?.9:1.7)); r.x+=(r.tx-r.x)*sp; r.y+=(r.ty-r.y)*sp+Math.sin(t/300+r.seed)*.4;
+        r.flash-=dt; r.fire-=dt; if(r.fire<=0&&finale<0){ r.fire=(r.boss?1.2:2.4)+Math.random()*2.4; fireBot(r); }
+      }
+      // chango's covering fire
+      changoCd-=dt;
+      if(changoCd<=0&&finale<0){ const L=live(); if(L.length){ const r=L.reduce((a,b)=>Math.hypot(a.x-ccx,a.y-ccy)<Math.hypot(b.x-ccx,b.y-ccy)?a:b); laser(ccx,ccy-24,r.x,r.y,"#b6ff3b"); hurt(r,1); tone(1200,.04,"square",.02); } changoCd=1; }
+      // finale: the giant bot's core blows, and the explosions chew through whatever's left of the page
+      if(finale>=0){
+        finale+=dt; WAR.shake=Math.max(WAR.shake,6+finale*2);
+        if(Math.random()<.25) explode(Math.random()*W,Math.random()*H,1+Math.random()*1.5);
+        live().forEach(r=>{ if(Math.random()<.04) hurt(r,999); });
+        if(WAR.targets.length&&Math.random()<.3) destroyEl(WAR.targets[Math.random()*WAR.targets.length|0]);
+        flash=seg(finale,3.6,4.6);
+        if(finale>=4.6){ fx.removeEventListener("pointerdown",shoot); WAR.targets.slice().forEach(destroyEl); return res(); }
+      }
+      // draw
+      c.clearRect(0,0,W,H);
+      const sh=WAR.shake; WAR.shake*=.88; c.save(); c.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+      robots.forEach(r=>{ if(!r.dead&&r.delay<=0) drawRoboAt(c,r,t); });
+      if(boss&&!boss.dead&&boss.delay<=0){ c.save(); c.font="10px 'Press Start 2P', monospace"; c.textAlign="center"; c.fillStyle="#ff2a2a"; c.fillText("OOK-9000",boss.x,boss.y-boss.size*.6); c.restore(); }
+      drawSpr(c,gearSpr,ccx,ccy-Math.abs(Math.sin(t/180))*2,1.5);
+      drawBarricade(c,W/2,H,1,true);
+      drawWarFx(c,dt);
+      c.restore();
+      // hud
+      c.save(); c.font="10px 'Press Start 2P', monospace"; c.textBaseline="top";
+      const hudT=`RESISTANCE ▸ WAVE ${wave}/3 ▸ BOTS SCRAPPED: ${kills} ▸ PAGE: ${WAR.targets.length} PIECES LEFT`;
+      c.fillStyle="rgba(0,0,0,.7)"; c.fillRect(10,10,Math.min(W-20,c.measureText(hudT).width+20),26); c.fillStyle="#b6ff3b"; c.fillText(hudT,20,18);
+      if(boss&&!boss.dead&&boss.delay<=0){ const bw=Math.min(420,W-40); c.fillStyle="#000"; c.fillRect(W/2-bw/2-3,44,bw+6,16); c.fillStyle="#ff2a2a"; c.fillRect(W/2-bw/2,47,bw*Math.max(0,boss.hp/boss.max),10); }
+      c.restore();
+      bannerT-=dt; if(finale<0) warBanner(c,`WAVE ${wave}`,wave===3?"TAKE DOWN THE OOK-9000":"DEFEND THE PAGE",Math.min(1,bannerT));
+      drawSay(c,ccx,ccy-50);
+      if(flash>0){ c.fillStyle=`rgba(255,250,240,${flash})`; c.fillRect(0,0,W,H); }
+      requestAnimationFrame(frame);
+    })(last);
+  });
+
+  // 4) aftermath: white-out, and the page is rubble
+  boom(3,.4,300);
+  enterRuins(false);
+  await anim(1.8,k=>{ const W=vw(), H=vh(); c.clearRect(0,0,W,H); c.fillStyle=`rgba(255,250,240,${1-ease(k)})`; c.fillRect(0,0,W,H); });
+  fxStop(); said={txt:"",until:0};
+  cinematic=false;
+  toast("⚠ THE WAR IS OVER. THE PAGE IS NOT. ⚠","gold");
+  addXP(500,vw()/2,vh()/2);
+  for(const l of ["*cough* ...we did it. the robots are scrap.","...","oh. the page.","there's nothing left of it. not even the cartridges.","well. the resistance stays. somebody has to guard the rubble. 🔧"]){ await sleep(900); chango.say(l,2600); await sleep(1900); }
+}
+
+/* --- the ruins: what's left of the page after the war --- */
+const RUBBLE=Array.from({length:18},(_,i)=>({x:((i*73)%100)/100,w:.08+((i*31)%7)/50,h:.05+((i*17)%9)/80,y:(i%4)*.07}));
+const DEBRIS=Array.from({length:9},(_,i)=>({x:.06+((i*41)%88)/100,y:.74+((i*29)%20)/100,a:((i*53)%60-30)/60,col:Object.values(LANG_COLOR)[i%7]}));
+const FIRES=[.12,.33,.57,.8,.93].map((x,i)=>({x,y:.72+((i*7)%5)/40}));
+function drawRuins(x,w,h,t){
+  const gy=Math.round(h*.64);
+  const g=x.createLinearGradient(0,0,0,gy); g.addColorStop(0,"#151012"); g.addColorStop(.6,"#3b2420"); g.addColorStop(1,"#6e3c22");
+  x.fillStyle=g; x.fillRect(0,0,w,gy);
+  x.fillStyle="rgba(255,150,80,.22)"; x.beginPath(); x.arc(w*.72,h*.28,h*.08,0,7); x.fill();
+  x.fillStyle="#24191a"; RUINS.forEach(r=>{ const bw=Math.max(2,Math.round(r.w*w)), bh=Math.ceil(r.h*h*1.6), bx=Math.round(r.x*w); x.fillRect(bx,gy-bh,bw,bh); if(r.cut) x.fillRect(bx,gy-bh-3,2,3); });
+  FIRES.forEach((f,i)=>{ for(let k=0;k<8;k++){ const p=(t/5000+k/8+i*.13)%1; x.fillStyle=`rgba(70,60,58,${.55*(1-p)})`; x.beginPath(); x.arc(f.x*w+Math.sin(p*6+i)*8*p,f.y*h-p*h*.65,2+p*12,0,7); x.fill(); } });
+  x.fillStyle="#2a2321"; x.fillRect(0,gy,w,h-gy);
+  RUBBLE.forEach(r=>{ const bx=r.x*w, by=gy+r.y*h+4, rw=r.w*w, rh=r.h*h;
+    x.fillStyle="#3a312d"; x.beginPath(); x.moveTo(bx-rw/2,by+rh); x.lineTo(bx-rw*.15,by); x.lineTo(bx+rw*.2,by+rh*.2); x.lineTo(bx+rw/2,by+rh); x.fill();
+    x.fillStyle="#4a3f39"; x.fillRect(Math.round(bx-rw*.15),Math.round(by),3,2); });
+  // what's left of the page: melted cartridges, the broken TV, the logo sign, scrapped robots
+  DEBRIS.forEach(d=>{ x.save(); x.translate(Math.round(d.x*w),Math.round(d.y*h)); x.rotate(d.a); x.fillStyle="#111"; x.fillRect(-7,-5,15,11); x.fillStyle=d.col; x.fillRect(-6,-5,13,10); x.fillStyle="#eee"; x.fillRect(-4,-3,9,3); x.restore(); });
+  const tvx=Math.round(w*.42), tvy=Math.round(h*.8); x.fillStyle="#444"; x.fillRect(tvx,tvy,26,19); x.fillStyle="#0b0f0b"; x.fillRect(tvx+3,tvy+3,20,13);
+  x.fillStyle="#7a8a7a"; x.fillRect(tvx+8,tvy+4,1,4); x.fillRect(tvx+9,tvy+8,3,1); x.fillRect(tvx+12,tvy+9,1,5); x.fillRect(tvx+13,tvy+6,4,1);
+  x.save(); x.translate(Math.round(w*.66),Math.round(h*.86)); x.rotate(-.18); x.fillStyle="#1a1a1a"; x.fillRect(-2,-9,46,13); x.fillStyle="#ff4f9a"; x.font="bold 9px monospace"; x.textBaseline="middle"; x.fillText("<{chi",2,-2); x.restore();
+  drawRobot(roboCv.getContext("2d"),0,false,true);
+  [[.24,.79,.4],[.52,.9,-.6],[.88,.83,1.2],[.06,.92,-.2]].forEach(([fx_,fy_,a])=>{ x.save(); x.translate(Math.round(fx_*w),Math.round(fy_*h)); x.rotate(a); x.drawImage(roboCv,-8,-8,16,16); x.restore(); });
+  FIRES.forEach((f,i)=>{ const fx_=Math.round(f.x*w), fy_=Math.round(f.y*h);
+    for(let k=0;k<6;k++){ const fh=3+Math.random()*7; x.fillStyle=["#ff4f2b","#ff8a2b","#ffd23b"][Math.random()*3|0]; x.fillRect(fx_-5+k*2,fy_-fh,2,fh); } });
+  for(let i=0;i<30;i++){ const p=(t/9000+i/30)%1; x.fillStyle="rgba(200,190,180,.35)"; x.fillRect(Math.round(((i*67)%100)/100*w+Math.sin(p*9)*4),Math.round(p*h),1,1); }   // ash
+}
+function ruinsLoop(cv){
+  let last=0;
+  (function f(t){
+    if(!ruinsMode||!cv.isConnected) return;
+    if(t-last>60){ last=t;
+      const w=Math.ceil(vw()/PX), h=Math.ceil(vh()/PX); if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
+      const x=cv.getContext("2d"); x.imageSmoothingEnabled=false; x.clearRect(0,0,w,h); drawRuins(x,w,h,t); }
+    requestAnimationFrame(f);
+  })(0);
+}
+function enterRuins(immediate){
+  ruinsMode=true; save.robotState="ruins"; save.warAt=save.warAt||Date.now(); persist();
+  document.body.classList.remove("war"); document.body.classList.add("ruins");
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  WAR.anims.forEach(a=>a.cancel()); WAR.anims=[]; $$(".owned,.hit1,.hit2").forEach(e=>e.classList.remove("owned","hit1","hit2"));
+  minis.splice(0).forEach(m=>m.cv.remove());
+  window.scrollTo(0,0);
+  resetChangoEl(); chango.el.hidden=false; chango.face="normal"; chango.draw();
+  let w=$("#ruins"); if(!w){ w=document.createElement("div"); w.id="ruins"; document.body.appendChild(w); }
+  const days=Math.floor((Date.now()-save.warAt)/864e5);
+  w.innerHTML=`<canvas></canvas><div class="wbar"><span>⚠ <b>THE PAGE</b></span><span class="dim">destroyed in the robot monkey war · ${days?days+(days>1?" days ago":" day ago"):"today"}</span><span class="sp"></span><span>RESISTANCE: 2 MEMBERS</span></div>`;
+  ruinsLoop(w.querySelector("canvas"));
+  if(immediate) setTimeout(()=>chango.say(["you came back. the rubble's just how we left it.","*salutes* resistance member, reporting for rubble duty.","no robots today. just ash. welcome back."][Math.floor(Math.random()*3)],3600),2200);
+}
+function ruinsPoke(){
+  save.ruinsPokes=(save.ruinsPokes||0)+1; persist();
+  const n=save.ruinsPokes; chango.hop(); tone(300+n*30,.06,"square",.035);
+  const r=chango.cv.getBoundingClientRect(); floatText(n%5?"🧱":"🔧",r.left+30+(Math.random()*40-20),r.top-4,"#ffb08a");
+  const L={1:"reporting for duty!",3:"careful. some of that scrap still twitches.",6:"...you miss the page, huh. me too.",10:"i found the blueprints under a robot. slightly scorched.",15:"okay. clearing rubble...",20:"the cartridge shelf is standing again!",24:"one more and we rebuild."};
+  if(L[n]) chango.say(L[n],2800);
+  if(n>=RUINS_GOAL) rebuildPage("robots");
+}
+
+/* --- devtools escape hatch for testing ---
+   chimiWar.start()   → start the robot uprising now
+   chimiWar.reset()   → forget the uprising (no bandana, normal page) */
+window.chimiWar={start:()=>robotWar(),reset:()=>{ delete save.robotState; delete save.warAt; save.ruinsPokes=0; persist(); location.reload(); }};
+
+/* ================= THE ABDUCTION: the alien ending =================
+   a saucer drifts over the page and beams up everything: the cartridges, the terminal, the stars, chango,
+   and finally your cursor (you). you all end up as exhibits in a mothership zoo. */
+const ZOO_QUIPS=["the food here is purple. all of it. even the water.","one of them keeps tapping on my glass. rude.","i think the little one wants to adopt me.","they put a tag on my ear. it says 'SPECIMEN 7'. i'm specimen 7.","your cursor is in a jar over there. it looks lonely.","they keep asking me to 'take them to my leader'. i told them it's you.","poke me enough and maybe i can talk them into letting us go..."];
+const ZOO_GOAL=25;
+const GLYPHS="◉⟁⧖⌬⍟⟟⋔⌖⊬⍜⏃⎐⍙⟒⋏⌇";
+const glyphs=n=>Array.from({length:n},()=>GLYPHS[Math.random()*GLYPHS.length|0]).join("");
+let ufoAnims=[];
+
+// the saucer: chrome disc, glass dome with a pilot, rim lights that chase around
+function drawSaucer(c,x,y,s,t){
+  c.save(); c.translate(Math.round(x),Math.round(y));
+  const dg=c.createLinearGradient(0,-40*s,0,0); dg.addColorStop(0,"rgba(200,255,245,.75)"); dg.addColorStop(1,"rgba(110,220,200,.35)");
+  drawAlien(c,0,-14*s,s*.8,t,false);
+  c.fillStyle=dg; c.beginPath(); c.ellipse(0,-6*s,34*s,34*s,0,Math.PI,0); c.fill();
+  c.fillStyle="rgba(255,255,255,.55)"; c.fillRect(-22*s,-30*s,6*s,10*s);
+  const g=c.createLinearGradient(0,-14*s,0,18*s); g.addColorStop(0,"#eef3f7"); g.addColorStop(.5,"#9aa4ae"); g.addColorStop(1,"#4b525b");
+  c.fillStyle="#000"; c.beginPath(); c.ellipse(4*s,6*s,92*s,22*s,0,0,7); c.fill();
+  c.fillStyle=g; c.beginPath(); c.ellipse(0,2*s,92*s,22*s,0,0,7); c.fill();
+  c.fillStyle="#3b414a"; c.fillRect(-88*s,1*s,176*s,3*s);
+  for(let i=0;i<10;i++){ const a=i/10*Math.PI, lx=Math.cos(a)*78*s, on=(i+Math.floor(t/120))%3===0;
+    c.fillStyle=on?["#7dffb8","#ffd23b","#ff4f9a"][i%3]:"#55606a"; c.shadowColor=c.fillStyle; c.shadowBlur=on?10:0; c.fillRect(Math.round(lx-3*s),Math.round(9*s),6*s,4*s); }
+  c.shadowBlur=0; c.fillStyle="#2a2f37"; c.beginPath(); c.ellipse(0,17*s,34*s,7*s,0,0,7); c.fill();
+  c.fillStyle=`rgba(125,255,184,${.6+.3*Math.sin(t/150)})`; c.beginPath(); c.ellipse(0,18*s,22*s,4*s,0,0,7); c.fill();
+  c.restore();
+}
+// an alien: a teal blob with three eyes and a bobbing antenna
+function drawAlien(c,x,y,s,t,legs=true){
+  c.save(); c.translate(Math.round(x),Math.round(y));
+  const bob=Math.sin(t/220)*2*s;
+  c.fillStyle="#2b6e5a"; c.fillRect(-1*s,-30*s+bob,2*s,10*s); c.fillStyle=`hsl(${(t/8)%360},90%,65%)`; c.fillRect(-3*s,-34*s+bob,6*s,6*s);
+  c.fillStyle="#000"; c.fillRect(-13*s,-21*s,28*s,26*s);
+  c.fillStyle="#5fd3a0"; c.fillRect(-14*s,-22*s,28*s,26*s); c.fillStyle="#8af0c0"; c.fillRect(-12*s,-20*s,10*s,3*s);
+  const blink=(t%3400)<120;
+  [-8,0,8].forEach((ex,i)=>{ c.fillStyle="#fff"; c.fillRect((ex-3)*s,(-14+(i===1?-3:0))*s,6*s,blink?1*s:6*s); if(!blink){ c.fillStyle="#111"; c.fillRect((ex-1)*s,(-12+(i===1?-3:0))*s,3*s,3*s); } });
+  c.fillStyle="#1d4f40"; c.fillRect(-4*s,-3*s,8*s,2*s);
+  if(legs){ const st=Math.sin(t/120)>0; c.fillStyle="#3fae80"; c.fillRect(-10*s,4*s,5*s,st?8*s:6*s); c.fillRect(5*s,4*s,5*s,st?6*s:8*s); }
+  c.restore();
+}
+function drawCursor(c,x,y,s=1,rot=0){
+  const A=["X..........","XX.........","XwX........","XwwX.......","XwwwX......","XwwwwX.....","XwwwwwX....","XwwwwwwX...","XwwwwXXXX..","XwXwwX.....","XX.XwwX....","X...XwX....","....XX....."];
+  c.save(); c.translate(x,y); c.rotate(rot);
+  A.forEach((row,j)=>[...row].forEach((ch,i)=>{ if(ch===".") return; c.fillStyle=ch==="X"?"#000":"#fff"; c.fillRect(i*2*s,j*2*s,2*s,2*s); }));
+  c.restore();
+}
+function drawBeam(c,x,y,w,H,a,t){
+  if(a<=0) return;
+  c.save(); c.globalAlpha=a;
+  const g=c.createLinearGradient(0,y,0,H); g.addColorStop(0,"rgba(125,255,184,.55)"); g.addColorStop(1,"rgba(125,255,184,.12)");
+  c.fillStyle=g; c.beginPath(); c.moveTo(x-30,y); c.lineTo(x+30,y); c.lineTo(x+w/2,H); c.lineTo(x-w/2,H); c.closePath(); c.fill();
+  c.strokeStyle="rgba(200,255,230,.35)"; c.lineWidth=2;
+  for(let i=0;i<6;i++){ const p=((t/900)+i/6)%1, yy=H-(H-y)*p, ww=30+(w/2-30)*(1-p); c.beginPath(); c.ellipse(x,yy,ww,ww*.12,0,0,7); c.stroke(); }
+  c.restore();
+}
+// a page element floats up the beam into the saucer
+function beamUp(el,tx,ty){
+  if(el._abducted) return; el._abducted=true;
+  const r=el.getBoundingClientRect(), dx=tx-(r.left+r.width/2), dy=ty-(r.top+r.height/2), wob=(Math.random()<.5?-1:1)*(10+Math.random()*20);
+  ufoAnims.push(el.animate([
+    {translate:"0px 0px",rotate:"0deg",scale:"1",opacity:1,filter:"none"},
+    {translate:`${wob}px ${dy*.25}px`,rotate:`${wob*.6}deg`,scale:".9",opacity:1,filter:"drop-shadow(0 0 10px #7dffb8) brightness(1.3)",offset:.3},
+    {translate:`${dx*.7-wob}px ${dy*.75}px`,rotate:`${-wob}deg`,scale:".35",opacity:1,filter:"drop-shadow(0 0 10px #7dffb8) brightness(1.6)",offset:.75},
+    {translate:`${dx}px ${dy}px`,rotate:"0deg",scale:".02",opacity:0,filter:"brightness(3)"}
+  ],{duration:1600+Math.random()*500,easing:"ease-in",fill:"forwards"}));
+  tone(500+Math.random()*700,.12,"sine",.02);
+}
+
+async function abduction(){
+  if(wasteMode||ruinsMode||zooMode||voidMode||cinematic) return;
+  cinematic=true;
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  if(snake.active) endSnake(false); G.state="idle";
+  if(chango.crazy) chango.crazyStop(false);
+  ragEnd(); chango.stopWalk(false);
+  if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; }
+  window.scrollTo(0,0); document.body.style.overflow="hidden"; ufoAnims=[];
+  const c=fxStart();
+  const hum=()=>{ for(let i=0;i<6;i++) sweep(300+i%2*80,360+i%2*80,.5,"sine",.025,i*.5); };
+
+  // 1) the lights dim, a hum, and a saucer comes down out of the sky
+  chango.emote("confused","?",3000); chango.say("do you hear... humming?",2400); hum();
+  setTimeout(()=>{ chango.emote("surprised","!!",3000); chango.say("is that a... FLYING SAUCER?!",2400); },2600);
+  let ux=vw()/2, uy=-120;
+  await anim(4.6,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    c.fillStyle=`rgba(5,0,25,${.55*seg(e,0,1.5)})`; c.fillRect(0,0,W,H);
+    ux=W/2+Math.sin(e*1.3)*40; uy=-120+(H*.16+120)*ease(seg(e,.8,4.2));
+    const sg=c.createRadialGradient(ux,uy,0,ux,uy,260); sg.addColorStop(0,`rgba(125,255,184,${.18*seg(e,1,3)})`); sg.addColorStop(1,"rgba(125,255,184,0)"); c.fillStyle=sg; c.fillRect(0,0,W,H);
+    drawSaucer(c,ux,uy,Math.max(.7,Math.min(1.2,W/900)),t);
+    drawCursor(c,mouse.x,mouse.y);   // the real cursor is hidden from here on; this one belongs to the aliens' story
+    document.body.classList.add("ufo");
+  });
+
+  // 2) the beam sweeps the page and hauls everything up; the stars go too
+  const targets=suckTargets().filter(el=>el.getBoundingClientRect().width>0);
+  const r0=chango.cv.getBoundingClientRect(); let chx=r0.left+30, chy=r0.top+30, chState="run", chA=0, chUp=0;
+  chango.el.style.visibility="hidden";
+  const scared=changoSprite("surprised"), dizzy=changoSprite("dizzy");
+  const miniBodies=minis.splice(0).map(m=>{ const r=m.cv.getBoundingClientRect(); m.cv.style.visibility="hidden"; return {cv:m.cv,x:r.left+24,y:r.top+24,up:0,a:0}; });
+  ufo.on=true; save.alienState="beam"; persist();
+  sweep(120,240,9,"sine",.03); cs("RUN!! they're taking EVERYTHING!",2400);
+  await anim(9.5,(k,e,t)=>{
+    const W=vw(), H=vh(), sc=Math.max(.7,Math.min(1.2,W/900)); c.clearRect(0,0,W,H);
+    c.fillStyle="rgba(5,0,25,.55)"; c.fillRect(0,0,W,H);
+    ux=W/2-Math.cos(e*.75)*W*.36; uy=H*.16+Math.sin(t/500)*6; ufo.x=ux; ufo.y=uy;
+    const bw=Math.min(W*.5,260+e*40);
+    drawBeam(c,ux,uy+18*sc,e>7.6?W*2.2:bw,H,seg(e,0,.6),t);
+    // anything under the beam goes up; in the last stretch the beam goes wide and takes the rest (even what's scrolled off-screen)
+    targets.forEach(el=>{ if(el._abducted) return; const r=el.getBoundingClientRect(), cx=r.left+r.width/2;
+      const cy=r.top+r.height/2, coneHalf=30+(bw/2-30)*clamp01((cy-uy)/(H-uy));   // the beam's actual half-width at the element's height
+      if(e>7.6||(e>.6&&cy<H+40&&Math.abs(cx-ux)<coneHalf*.85)) beamUp(el,ux,uy); });
+    if(e>7.6&&e<7.7&&!said.txt.startsWith("they took")) cs("they took the whole page!!",2000);
+    // chango legs it, the beam catches him anyway
+    if(chState==="run"){ chx-=3.2; if(chx<40) chx=40; if(Math.abs(chx-ux)<bw*.35||e>5.2){ chState="caught"; cs("NOOO not the probe!!",2200); tone(900,.4,"sine",.04); } }
+    else { chUp=Math.min(1,chUp+.006); chA+=.08; chx+=(ux-chx)*.03; chy+=(uy-chy)*chUp*.08; }
+    if(chUp<1&&Math.hypot(ux-chx,uy-chy)>30) drawSpr(c,chState==="run"?scared:dizzy,chx+(chState==="run"?0:Math.sin(chA)*8),chy-(chState==="run"?Math.abs(Math.sin(t/70))*6:0),chState==="run"?1:Math.max(.3,1-chUp*.7));
+    miniBodies.forEach(m=>{ if(e<1+Math.random()*.1) return; m.up=Math.min(1,m.up+.005); m.x+=(ux-m.x)*.03; m.y+=(uy-m.y)*m.up*.1; m.a+=.1; if(Math.hypot(ux-m.x,uy-m.y)>24) drawSpr(c,m.cv,m.x+Math.sin(m.a)*6,m.y,.8); });
+    drawSaucer(c,ux,uy,sc,t);
+    drawCursor(c,mouse.x,mouse.y);
+    drawSay(c,chState==="run"?chx:chx,chy-40);
+  });
+  miniBodies.forEach(m=>m.cv.remove());
+
+  // 3) last one left: you. the beam locks onto the cursor and takes it up
+  cs("...uh oh. they're looking at YOU.",2600);
+  let cx=mouse.x, cy=mouse.y, crot=0;
+  await anim(5,(k,e,t)=>{
+    const W=vw(), H=vh(), sc=Math.max(.7,Math.min(1.2,W/900)); c.clearRect(0,0,W,H);
+    c.fillStyle="rgba(5,0,25,.6)"; c.fillRect(0,0,W,H);
+    const lock=ease(seg(e,0,1.4)); ux+=(cx-ux)*.05*lock; uy=H*.16+Math.sin(t/500)*6; ufo.x=ux; ufo.y=uy;
+    drawBeam(c,ux,uy+18*sc,200,H,1,t);
+    if(e<1.4){ cx=mouse.x; cy=mouse.y; } else { const u=seg(e,1.6,4); cx+=(ux-cx)*.04; cy+=(uy+10-cy)*u*.06; crot+=.06*u; }
+    if(e>1.6&&e<1.7) tone(1200,.6,"sine",.03);
+    if(Math.hypot(ux-cx,uy-cy)>20) drawCursor(c,cx,cy,Math.max(.4,1-seg(e,2.5,4)*.6),crot);
+    drawSaucer(c,ux,uy,sc,t);
+    c.fillStyle=`rgba(125,255,184,${seg(e,4,5)})`; c.fillRect(0,0,W,H);
+  });
+
+  // 4) zap: welcome to the zoo
+  sweep(200,1600,.8,"sine",.04); tone(80,.8,"triangle",.05);
+  ufo.on=false;
+  enterZoo(false);
+  await anim(1.4,k=>{ const W=vw(), H=vh(); c.clearRect(0,0,W,H); c.fillStyle=`rgba(125,255,184,${1-ease(k)})`; c.fillRect(0,0,W,H); });
+  document.body.classList.remove("ufo"); document.body.style.overflow="";
+  fxStop(); said={txt:"",until:0};
+  cinematic=false;
+  toast("🛸 YOU HAVE BEEN ABDUCTED 🛸","gold");
+  addXP(500,vw()/2,vh()/2);
+  for(const l of ["*bonk* ow. glass.","where... are we?","oh no. it's a ZOO. we're the exhibits.","the cartridges are in a tank. your cursor's in a jar. i'm in a tube.","well. at least we're together. kind of. 🛸"]){ await sleep(900); chango.say(l,2600); await sleep(1900); }
+}
+
+/* --- the mothership zoo: the page lives here now, behind glass --- */
+const zooLo=document.createElement("canvas");
+const ZOO_ALIENS=[{x:.2,v:.00004,s:2.2,o:0},{x:.65,v:-.00003,s:1.8,o:1700},{x:.9,v:.000025,s:2.5,o:900}];
+let zooSay=[];
+function drawZoo(c,W,H,t){
+  if(W<4||H<4) return;   // hidden/minimised window: nothing to draw (and a 0px canvas can't be drawn)
+  const P=4, w=Math.ceil(W/P), h=Math.ceil(H/P);
+  if(zooLo.width!==w||zooLo.height!==h){ zooLo.width=w; zooLo.height=h; }
+  const x=zooLo.getContext("2d"); x.imageSmoothingEnabled=false;
+  const fy=Math.round(h*.78);
+  // hull, ribs and portholes
+  x.fillStyle="#140c2c"; x.fillRect(0,0,w,h);
+  for(let i=0;i<w;i+=Math.round(w/7)){ x.fillStyle="#1f1540"; x.fillRect(i,0,6,fy); x.fillStyle="#2b1f55"; x.fillRect(i+1,0,1,fy); }
+  [.12,.5,.88].forEach((px,i)=>{ const cx=Math.round(px*w), cy=Math.round(h*.2), r=Math.round(h*.07);
+    x.fillStyle="#4a4f6a"; x.beginPath(); x.arc(cx,cy,r+2,0,7); x.fill(); x.fillStyle="#02010a"; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill();
+    x.fillStyle="#fff"; for(let s=0;s<6;s++){ const sx=cx+((s*37+i*11+Math.floor(t/90))%(r*2))-r, sy=cy+((s*53+i*7)%(r*2))-r; if(Math.hypot(sx-cx,sy-cy)<r-1) x.fillRect(sx,sy,1,1); }
+    if(i===1){ x.fillStyle="#2f7fd6"; x.beginPath(); x.arc(cx+3,cy+2,r*.45,0,7); x.fill(); x.fillStyle="#4fbf6a"; x.fillRect(cx,cy,3,2); x.fillRect(cx+4,cy+3,2,2); } });
+  // floor with a glowing grid
+  x.fillStyle="#0c0820"; x.fillRect(0,fy,w,h-fy);
+  x.fillStyle=`rgba(125,255,184,${.25+.1*Math.sin(t/600)})`; x.fillRect(0,fy,w,1); for(let i=0;i<w;i+=12) x.fillRect(i,fy,1,h-fy);
+  // three exhibit tanks
+  const tanks=[[.2,"cart"],[.47,"term"],[.72,"you"]];
+  tanks.forEach(([px,kind])=>{
+    const tw=Math.round(Math.min(w*.17,h*.34)), th=Math.round(tw*1.35), tx=Math.round(px*w-tw/2), ty=fy-th-6;
+    x.fillStyle="#3a3f5a"; x.fillRect(tx-3,fy-7,tw+6,7); x.fillStyle="#7dffb8"; x.fillRect(tx-3,fy-7,tw+6,1);
+    x.fillStyle="rgba(90,255,180,.13)"; x.fillRect(tx,ty,tw,th);
+    for(let b=0;b<5;b++){ const p=(t/2600+b/5)%1; x.fillStyle="rgba(200,255,230,.5)"; x.fillRect(tx+4+((b*13)%(tw-8)),ty+th-p*th,1,1); }
+    const mx=tx+tw/2, my=ty+th/2+Math.sin(t/700+px*9)*2;
+    if(kind==="cart") repos.slice(0,4).forEach((r,i)=>{ x.save(); x.translate(mx+(i%2?6:-6),my+(i<2?-7:7)+Math.sin(t/500+i)*2); x.rotate(Math.sin(t/900+i)*.4); x.fillStyle="#111"; x.fillRect(-5,-4,11,9); x.fillStyle=colorOf(r); x.fillRect(-5,-4,10,8); x.fillStyle="#eee"; x.fillRect(-3,-2,6,2); x.restore(); });
+    if(kind==="term"){ x.fillStyle="#555"; x.fillRect(mx-11,my-8,22,16); x.fillStyle="#061006"; x.fillRect(mx-9,my-6,18,12); x.fillStyle="#b6ff3b"; x.fillRect(mx-7,my-3,2,1); x.fillRect(mx-6,my-2,1,1); x.fillRect(mx-7,my-1,2,1); if((t/500|0)%2) x.fillRect(mx-3,my,4,1); }
+    x.fillStyle="rgba(200,255,240,.35)"; x.fillRect(tx+2,ty+2,2,th-4);
+    x.strokeStyle="rgba(170,255,225,.7)"; x.lineWidth=1; x.strokeRect(tx+.5,ty+.5,tw-1,th-1);
+    x.fillStyle="#3a3f5a"; x.fillRect(tx-2,ty-4,tw+4,4);
+  });
+  c.imageSmoothingEnabled=false; c.clearRect(0,0,W,H); c.drawImage(zooLo,0,0,w*P,h*P);
+  // the cursor in its jar (drawn full-res so it stays crisp), plus the plaques
+  const tw=Math.min(w*.17,h*.34)*P, th=tw*1.35;
+  drawCursor(c,.72*W-8,fy*P-6*P-th/2-12+Math.sin(t/650)*6,1.4,Math.sin(t/1100)*.3);
+  c.save(); c.font=`${W<700?6:8}px 'Press Start 2P', monospace`; c.textAlign="center"; c.textBaseline="top";
+  [[.2,"EXHIBIT 1","EARTH CARTRIDGES"],[.47,"EXHIBIT 2","A TERMINAL (BEEPS)"],[.72,"EXHIBIT 3","THE VISITOR (YOU)"]].forEach(([px,a,b])=>{ const lw=Math.max(c.measureText(a).width,c.measureText(b).width)+12, ly=fy*P+6;
+    c.fillStyle="#000"; c.fillRect(px*W-lw/2+3,ly+3,lw,28); c.fillStyle="#9ff5d0"; c.fillRect(px*W-lw/2,ly,lw,28); c.fillStyle="#000"; c.fillText(a,px*W,ly+4); c.fillText(b,px*W,ly+16); });
+  c.restore();
+  // aliens wander the deck, stop at the glass, and chat in their own script
+  ZOO_ALIENS.forEach((a,i)=>{
+    a.x+=a.v*16; if(a.x<.05||a.x>.95) a.v=-a.v;
+    const ax=a.x*W, ay=fy*P+8*a.s+18; drawAlien(c,ax,ay,a.s,t+a.o);
+    if(!zooSay[i]||t>zooSay[i].until){ if(Math.random()<.004) zooSay[i]={txt:glyphs(3+Math.random()*5|0),until:t+2200}; }
+    if(zooSay[i]&&t<zooSay[i].until){ c.save(); c.font="14px monospace"; const tw2=c.measureText(zooSay[i].txt).width+14, bx=ax-tw2/2, by=ay-40*a.s-28;
+      c.fillStyle="#000"; c.fillRect(bx+3,by+3,tw2,22); c.fillStyle="#d8ffee"; c.fillRect(bx,by,tw2,22); c.fillStyle="#1d4f40"; c.textBaseline="middle"; c.fillText(zooSay[i].txt,bx+7,by+11); c.restore(); }
+  });
+}
+function zooLoop(cv){
+  (function f(t){
+    if(!zooMode||!cv.isConnected) return;
+    const d=devicePixelRatio||1, W=vw(), H=vh();
+    if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){ cv.width=Math.round(W*d); cv.height=Math.round(H*d); }
+    const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); drawZoo(c,W,H,t);
+    placeTube();
+    requestAnimationFrame(f);
+  })(performance.now());
+}
+function enterZoo(immediate){
+  zooMode=true; save.alienState="zoo"; save.zooAt=save.zooAt||Date.now(); persist();
+  document.body.classList.add("zoo");
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  ufoAnims.forEach(a=>a.cancel()); ufoAnims=[];
+  minis.splice(0).forEach(m=>m.cv.remove());
+  bh.reset=true; window.scrollTo(0,0);
+  resetChangoEl(); chango.el.hidden=false; chango.face="normal"; chango.draw();
+  let z=$("#zoo"); if(!z){ z=document.createElement("div"); z.id="zoo"; document.body.appendChild(z); }
+  const days=Math.floor((Date.now()-save.zooAt)/864e5);
+  z.innerHTML=`<canvas></canvas><div class="wbar"><span>🛸 <b>MOTHERSHIP ZOOLOGY DECK</b></span><span class="dim">now showing: "THE WEBSITE" · collected ${days?days+(days>1?" days ago":" day ago"):"today"}</span><span class="sp"></span><span>${glyphs(6)}</span></div>`;
+  if(!$("#tube")){ const tb=document.createElement("div"); tb.id="tube"; tb.innerHTML="<span>SPECIMEN 7: MONKEY (TALKS)</span>"; document.body.appendChild(tb); }
+  zooLoop(z.querySelector("canvas")); placeTube();
+  if(immediate) setTimeout(()=>chango.say(["oh hey! visiting hours?","you're back! well... your cursor never left. 🛸","*taps glass* hi. still in a jar."][Math.floor(Math.random()*3)],3600),2200);
+}
+// the glass tube is fitted around wherever chango's sprite actually sits
+function placeTube(){ const tb=$("#tube"); if(!tb||!zooMode) return; 
+  const e=chango.el.getBoundingClientRect(), l=e.left+chango.cv.offsetLeft, t=e.top+chango.cv.offsetTop;   // layout box, ignoring his float bob
+  tb.style.left=Math.round(l+30-42)+"px"; tb.style.top=Math.round(t+70-100)+"px"; }
+addEventListener("resize",placeTube);
+function zooPoke(){
+  save.zooPokes=(save.zooPokes||0)+1; persist();
+  const n=save.zooPokes; chango.hop(); tone(500+n*25,.05,"sine",.04);
+  const r=chango.cv.getBoundingClientRect(); floatText(n%5?"✦":"🛸",r.left+30+(Math.random()*40-20),r.top-10,"#7dffb8");
+  const L={1:"*tap tap* hi.",3:"the aliens love it when you tap the glass. they think it's a greeting.",6:"...you want to go home, don't you.",10:"i'm learning their language. i think 'ook' means 'please'.",15:"they're listening! keep going!",20:"they said something about 'catch and release'...",24:"one more and i think they'll let us go."};
+  if(L[n]) chango.say(L[n],2800);
+  if(n>=ZOO_GOAL){ $("#tube")&&$("#tube").remove(); rebuildPage("aliens"); }
+}
+
+/* --- devtools escape hatch for testing ---
+   chimiUfo.start()   → call the saucer now
+   chimiUfo.reset()   → forget the abduction (normal page) */
+window.chimiUfo={start:()=>abduction(),reset:()=>{ delete save.alienState; delete save.zooAt; save.zooPokes=0; persist(); location.reload(); }};
+
+/* ================= GIGA-CHANGO: the monster ending =================
+   a glowing golden banana falls from the sky → chango eats it and grows to giant size → he rampages across
+   the page (click anywhere to point his smashes) → a banana beam finishes off what's left → the page is
+   flattened and giga-chango naps on the rubble, forever (or until you wake him up enough to shrink back). */
+const LAIR_GOAL=25;
+const LAIR_SNORES=["*snore* ...more bananas...","zzz... sorry, page... zzz","*mumbles* ...not the cartridges... okay, maybe the cartridges...","zzz... ook... zzz","*snore* ...who's a big boy... me...","zzz... *crunch*... was that the terminal...","*snore* ...the tiny jets tickled... zzz"];
+const RAMPAGE_LINES=["SMASH!!","sorry!! i can't stop!!","OOK OOK OOK","this banana was SO worth it","my tiny hands... are HUGE now","is that the terminal? *CRUNCH*","the cartridges crunch like crackers"];
+// giga-chango's sprite: chango, mutated. glowing red eyes, little fangs, and a ridge of spiky fur on his head
+function monsterSprite(face){
+  const o=document.createElement("canvas"); o.width=o.height=60; const x=o.getContext("2d");
+  drawMonkey(x,face,{x:0,y:0},false,PAL,false,false,false);
+  if(face!=="sleepy"&&face!=="happy"){ x.fillStyle="#ff2a2a"; [[15,15],[35,15]].forEach(([ex,ey])=>x.fillRect(ex+2,ey+2,6,6)); x.fillStyle="#ffe0e0"; x.fillRect(17,17,2,2); x.fillRect(37,17,2,2); }
+  if(face==="angry"||face==="surprised"){ x.fillStyle="#fff"; x.fillRect(24,33,3,4); x.fillRect(33,33,3,4); }
+  x.fillStyle="#5a3a1c"; for(let i=0;i<4;i++) x.fillRect(21+i*5,0,2,3);
+  x.fillStyle="rgba(182,255,59,.55)"; x.fillRect(12,42,2,8); x.fillRect(46,42,2,8); x.fillRect(22,46,1,6); x.fillRect(37,46,1,6);   // glowing mutant veins
+  // bake a toxic-green pixel glow around him into a slightly bigger canvas (a live canvas shadowBlur at giant size is far too slow)
+  const g=document.createElement("canvas"); g.width=g.height=64; const gx=g.getContext("2d");
+  const sil=document.createElement("canvas"); sil.width=sil.height=60; const sx=sil.getContext("2d");
+  sx.drawImage(o,0,0); sx.globalCompositeOperation="source-in"; sx.fillStyle="#b6ff3b"; sx.fillRect(0,0,60,60);
+  gx.globalAlpha=.35; [[0,2],[4,2],[2,0],[2,4],[1,1],[3,3],[1,3],[3,1]].forEach(([dx,dy])=>gx.drawImage(sil,dx,dy));
+  gx.globalAlpha=1; gx.drawImage(o,2,2);
+  return g;
+}
+let MS=null;   // sprite cache, built on first use
+const msprite=f=>(MS||(MS={}))[f]||(MS[f]=monsterSprite(f));
+function drawGiant(c,x,feetY,S,face,glow=.5,squash=1){
+  const spr=msprite(face), k=64/60, w=S*k, h=S*k*squash;   // sprite has a 2px baked glow margin on every side
+  c.save(); c.imageSmoothingEnabled=false; c.globalAlpha=Math.min(1,.75+glow*.5);
+  c.drawImage(spr,Math.round(x-w/2),Math.round(feetY-S*squash-(h-S*squash)/2),Math.round(w),Math.round(h));
+  c.restore();
+}
+function drawArm(c,sx,sy,px,py,S){
+  const w=Math.max(8,S*.09);
+  c.save(); c.lineCap="square";
+  c.strokeStyle="#2a1608"; c.lineWidth=w+6; c.beginPath(); c.moveTo(sx,sy); c.lineTo(px,py); c.stroke();
+  c.strokeStyle=PAL.b; c.lineWidth=w; c.stroke();
+  const pw=w*1.8; c.fillStyle="#2a1608"; c.fillRect(px-pw/2-3,py-pw/2-3,pw+6,pw+6); c.fillStyle=PAL.f; c.fillRect(px-pw/2,py-pw/2,pw,pw);
+  c.restore();
+}
+function drawJet(c,j,t){
+  c.save(); c.translate(j.x,j.y); c.scale(j.vx<0?-1:1,1);
+  c.fillStyle="#000"; c.fillRect(-13,-3,28,8); c.fillStyle="#8d96a0"; c.fillRect(-14,-4,26,7); c.fillStyle="#6b737c"; c.fillRect(-6,-10,8,7); c.fillRect(-14,-8,5,5);
+  c.fillStyle="#3be8ff"; c.fillRect(4,-3,5,3); c.fillStyle=(t/150|0)%2?"#ff2a2a":"#fff"; c.fillRect(-14,-9,2,2);
+  c.fillStyle=Math.random()<.5?"#ffd23b":"#ff8a2b"; c.fillRect(-20,-2,6,4);
+  c.restore();
+}
+const giantSize=()=>Math.min(vh()*.78,vw()*.62);
+
+async function gigaChango(){
+  if(wasteMode||ruinsMode||zooMode||monsterMode||voidMode||cinematic) return;
+  cinematic=true;
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  if(snake.active) endSnake(false); G.state="idle";
+  if(chango.crazy) chango.crazyStop(false);
+  ragEnd(); chango.stopWalk(false); minis.splice(0).forEach(m=>m.cv.remove());
+  if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; }
+  window.scrollTo(0,0); document.body.classList.add("war");   // the war class locks scrolling and lets the effects canvas take clicks
+  Object.assign(WAR,{parts:[],lasers:[],shake:0,anims:[]});
+  const c=fxStart();
+  WAR.targets=collectTargets();
+
+  // 1) a golden banana falls out of the sky. chango, being chango, eats it.
+  const r0=chango.cv.getBoundingClientRect(), cx0=r0.left+30, cy0=r0.top+30;
+  chango.emote("surprised","!",2500); chango.say("whoa... a GLOWING banana?!",2200);
+  [1568,1319,1568,2093].forEach((f,i)=>tone(f,.12,"triangle",.03,i*.15));
+  await anim(3.2,(k,e,t)=>{
+    const W=vw(), H=vh(); c.clearRect(0,0,W,H);
+    const bk=ease(seg(e,.2,2.4)), bx=cx0+Math.sin(e*3)*30*(1-bk), by=-40+(cy0-20+40)*bk;
+    if(e<2.5){ c.save(); c.translate(bx,by); c.rotate(Math.sin(e*4)*.5); c.shadowColor="#ffd23b"; c.shadowBlur=24; c.font="40px serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText("🍌",0,0); c.restore();
+      if(Math.random()<.5) sparks(bx+(Math.random()-.5)*20,by,"#fff6a0",1); }
+    if(e>2.5&&e<2.6&&!said.txt.startsWith("*chomp")){ said={txt:"*chomp*",until:0}; chango.say("*CHOMP* ...mmm. spicy?",2000); tone(200,.08,"square",.05); tone(150,.08,"square",.05,.12); }
+    drawWarFx(c,1/60);
+  });
+  await sleep(600);
+  chango.emote("dizzy","@",2400); chango.say("...i don't feel so good.",2000);
+  sweep(80,40,2,"sawtooth",.04);
+  await sleep(2000);
+
+  // 2) he grows. and grows. and GROWS.
+  chango.el.style.visibility="hidden"; save.monsterState="rampage"; persist();
+  const steps=[.25,.5,.75,1]; let lastStep=-1;
+  await anim(5,(k,e,t)=>{
+    const W=vw(), H=vh(), S=giantSize(); c.clearRect(0,0,W,H);
+    const si=Math.min(3,Math.floor(e/1.05)), sub=ease(seg(e-si*1.05,0,.35)), from=si?steps[si-1]:0, g=from+(steps[si]-from)*sub;
+    if(si!==lastStep){ lastStep=si; boom(.6,.2+si*.06,300); WAR.shake=6+si*5; sweep(60-si*8,30,.7,"sawtooth",.05);
+      document.body.animate([{translate:"0px 0px"},{translate:"0px 6px"},{translate:"0px -4px"},{translate:"0px 0px"}],{duration:300}); }
+    const size=60+(S-60)*g, fx_=cx0+(W/2-cx0)*ease(seg(e,0,4)), feet=(cy0+30)+(H+S*.04-(cy0+30))*ease(seg(e,0,4));
+    const sh=WAR.shake; WAR.shake*=.9; c.save(); c.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+    drawGiant(c,fx_,feet,size,si<3?"dizzy":"angry",.3+g*.5);
+    c.restore();
+    if(e>4.2) warBanner(c,"GIGA-CHANGO HAS AWAKENED","CLICK ANYWHERE TO POINT HIS SMASHES",seg(e,4.2,4.6));
+    drawWarFx(c,1/60);
+  });
+  sweep(120,40,1.6,"sawtooth",.06); sweep(90,30,1.6,"square",.04); boom(1.6,.35,240);   // ROAR
+  cs("OOOOOOOK!!!",1800);
+
+  // 3) the rampage: he stomps back and forth smashing the page; clicks tell him where to hit; tiny jets show up to try their luck
+  await new Promise(res=>{
+    let last=performance.now(), tR=0, gx=vw()/2, dir=Math.random()<.5?-1:1, stepT=0, actT=1.2, smash=null, jets=[], jetT=4, talkT=3.5, banner=1.6;
+    const queue=[];
+    const click=e=>{ if(queue.length<3) queue.push([e.clientX,e.clientY]); };
+    fx.addEventListener("pointerdown",click);
+    (function frame(t){
+      const dt=Math.min(.1,(t-last)/1000); last=t; tR+=dt; fxFit();
+      const W=vw(), H=vh(), S=giantSize(), feet=H+S*.04, headY=feet-S*.8, shoulderY=feet-S*.32;
+      // stomp, stomp
+      if(!smash){ gx+=dir*S*.12*dt; stepT+=dt;
+        if(stepT>.6){ stepT=0; WAR.shake=Math.max(WAR.shake,7); boom(.35,.16,180); for(let i=0;i<10;i++){ const a=Math.PI+Math.random()*Math.PI; WAR.parts.push({x:gx+(Math.random()-.5)*S*.5,y:H-4,vx:Math.cos(a)*3,vy:Math.sin(a)*3,l:1,dl:.03,col:"#8a7a66",sz:5}); } }
+        if(gx<S*.3){ gx=S*.3; dir=1; } if(gx>W-S*.3){ gx=W-S*.3; dir=-1; } }
+      // pick a smash: your click first, otherwise something on the page
+      actT-=dt;
+      if(!smash){ let goal=null;
+        if(queue.length) goal=queue.shift();
+        else if(actT<=0&&WAR.targets.length){ const el=WAR.targets[Math.random()*WAR.targets.length|0], [x,y]=elCenter(el); goal=[x,y]; actT=.8+Math.random()*.6; }
+        if(goal) smash={x:goal[0],y:goal[1],k:0,side:goal[0]<gx?-1:1,hit:false}; }
+      let paw=null, pawSide=1;
+      if(smash){
+        pawSide=smash.side;
+        smash.k+=dt/.5; const sx=gx+smash.side*S*.3, sy=shoulderY;
+        if(smash.k<.45){ const q=ease(smash.k/.45); paw=[sx+(smash.x-sx)*.4*q, sy-S*.35*q]; }
+        else if(smash.k<.6){ const q=(smash.k-.45)/.15; const ux=sx+(smash.x-sx)*.4, uy=sy-S*.35; paw=[ux+(smash.x-ux)*q, uy+(smash.y-uy)*q]; }
+        else { const q=ease((smash.k-.6)/.4); paw=[smash.x+(sx-smash.x)*q, smash.y+(sy-smash.y)*q]; }
+        if(smash.k>=.6&&!smash.hit){ smash.hit=true; explode(smash.x,smash.y,2); WAR.shake=Math.max(WAR.shake,12);
+          WAR.targets.filter(el=>{ const r=el.getBoundingClientRect(); return smash.x>r.left-S*.12&&smash.x<r.right+S*.12&&smash.y>r.top-S*.12&&smash.y<r.bottom+S*.12; }).forEach(destroyEl); }
+        if(smash.k>=1) smash=null;
+      }
+      // tiny jets fly in, plink him, and get swatted
+      jetT-=dt;
+      if(jetT<=0&&tR<20){ jetT=2.5+Math.random()*2; const fromL=Math.random()<.5; jets.push({x:fromL?-30:W+30,y:60+Math.random()*H*.25,vx:fromL?260:-260,shot:0}); }
+      for(const j of jets){
+        j.x+=j.vx*dt; j.shot-=dt;
+        if(j.shot<=0&&Math.abs(j.x-gx)<S*.7){ j.shot=.35; laser(j.x,j.y,gx+(Math.random()-.5)*S*.3,headY+(Math.random()-.5)*S*.2,"#ffd23b"); tone(1600,.03,"square",.015); }
+        if(!j.dead&&!smash&&Math.abs(j.x-gx)<S*.45&&j.y>headY-S*.5){ j.dead=true; smash={x:j.x,y:j.y,k:.45,side:j.x<gx?-1:1,hit:false}; setTimeout(()=>{ explode(j.x,j.y,1.4); },60); if(Math.random()<.5) cs(["*SWAT*","bzzz. annoying.","not today, tiny plane"][Math.random()*3|0],1300); }
+      }
+      jets=jets.filter(j=>!j.dead&&j.x>-60&&j.x<W+60);
+      talkT-=dt; if(talkT<=0){ talkT=4+Math.random()*3; cs(RAMPAGE_LINES[Math.random()*RAMPAGE_LINES.length|0],1800); }
+      // draw
+      c.clearRect(0,0,W,H);
+      const sh=WAR.shake; WAR.shake*=.86; c.save(); c.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+      drawGiant(c,gx,feet+(stepT<.1?-4:0),S,smash?"angry":"surprised",.45+.15*Math.sin(t/200));
+      if(paw) drawArm(c,gx+pawSide*S*.3,shoulderY,paw[0],paw[1],S);
+      jets.forEach(j=>drawJet(c,j,t));
+      drawWarFx(c,dt);
+      c.restore();
+      c.save(); c.font="10px 'Press Start 2P', monospace"; c.textBaseline="top"; const hudT=`GIGA-CHANGO ▸ PAGE: ${WAR.targets.length} PIECES LEFT`;
+      c.fillStyle="rgba(0,0,0,.7)"; c.fillRect(10,10,c.measureText(hudT).width+20,26); c.fillStyle="#b6ff3b"; c.fillText(hudT,20,18); c.restore();
+      banner-=dt; warBanner(c,"RAMPAGE!","CLICK TO AIM HIS SMASHES",Math.min(1,banner));
+      drawSay(c,gx,headY-S*.12);
+      if(tR>22||(tR>8&&!WAR.targets.length)){ fx.removeEventListener("pointerdown",click); return res(gx); }
+      requestAnimationFrame(frame);
+    })(last);
+  }).then(x=>{ gigaChango.gx=x; });
+
+  // 4) the finale: he charges up a banana beam and sweeps it across whatever's left
+  cs("...one more thing.",1600);
+  let gx=gigaChango.gx||vw()/2, fired=false;
+  await anim(6,(k,e,t)=>{
+    const W=vw(), H=vh(), S=giantSize(), feet=H+S*.04, mx=gx, my=feet-S+S*.58;
+    c.clearRect(0,0,W,H);
+    const sh=WAR.shake; WAR.shake*=.9; c.save(); c.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+    drawGiant(c,gx,feet,S,"surprised",.5+seg(e,0,1.6)*.5);
+    const charge=seg(e,0,1.6);
+    if(e<1.6){ const g=c.createRadialGradient(mx,my,0,mx,my,10+charge*S*.12); g.addColorStop(0,"#fff"); g.addColorStop(.4,"rgba(255,230,80,.9)"); g.addColorStop(1,"rgba(255,210,60,0)"); c.fillStyle=g; c.beginPath(); c.arc(mx,my,10+charge*S*.12,0,7); c.fill();
+      if(Math.random()<.8){ const a=Math.random()*7, d=S*.4; WAR.parts.push({x:mx+Math.cos(a)*d,y:my+Math.sin(a)*d,vx:-Math.cos(a)*5,vy:-Math.sin(a)*5,l:1,dl:.05,col:"#ffd23b",sz:3}); } }
+    if(e>=1.6&&!fired){ fired=true; sweep(1200,80,3,"sawtooth",.05); boom(3,.3,700); }
+    if(e>=1.6&&e<4.4){
+      const q=seg(e,1.6,4.2), ang=Math.PI*(1.05+q*.9), len=Math.hypot(W,H), ex=mx+Math.cos(ang)*len, ey=my+Math.sin(ang)*len;
+      [["rgba(255,200,40,.35)",S*.16],["rgba(255,235,120,.8)",S*.08],["#fff",S*.03]].forEach(([col,w])=>{ c.strokeStyle=col; c.lineWidth=w; c.lineCap="round"; c.beginPath(); c.moveTo(mx,my); c.lineTo(ex,ey); c.stroke(); });
+      WAR.shake=Math.max(WAR.shake,8);
+      WAR.targets.slice().forEach(el=>{ const [x,y]=elCenter(el), vx=ex-mx, vy=ey-my, L=vx*vx+vy*vy, u=Math.max(0,Math.min(1,((x-mx)*vx+(y-my)*vy)/L)), d=Math.hypot(mx+vx*u-x,my+vy*u-y); if(d<S*.14) destroyEl(el); });
+      if(Math.random()<.5){ const u=.2+Math.random()*.6; explode(mx+(ex-mx)*u*.5,my+(ey-my)*u*.5,1); }
+    }
+    if(e>4.4&&WAR.targets.length) WAR.targets.slice().forEach(destroyEl);
+    drawWarFx(c,1/60);
+    c.restore();
+    drawSay(c,gx,feet-S*.92);
+    c.fillStyle=`rgba(255,250,235,${seg(e,4.8,6)})`; c.fillRect(0,0,W,H);
+  });
+
+  // 5) the page is flat. he yawns, lies down on the pile, and falls asleep.
+  enterLair(false);
+  await anim(1.6,k=>{ const W=vw(), H=vh(); c.clearRect(0,0,W,H); c.fillStyle=`rgba(255,250,235,${1-ease(k)})`; c.fillRect(0,0,W,H); });
+  document.body.classList.remove("war");
+  fxStop();
+  cinematic=false;
+  toast("🐒 GIGA-CHANGO FLATTENED THE PAGE","gold");
+  addXP(500,vw()/2,vh()/2);
+  const lines=["*huff* ...*huff*...","oops.","i think i... ate the whole page? stepped on it? both.","*yaaawn* smashing is tiring...","...just gonna... nap... right here... zzz"];
+  for(const l of lines){ await sleep(700); cs(l,2400); await sleep(2000); }
+  lairNap=true;
+}
+
+/* --- the nest: the flattened page, with a sleeping giant on top --- */
+const lairLo=document.createElement("canvas");
+let lairNap=true, lairShrink=-1;
+const LAIR_BITS=Array.from({length:16},(_,i)=>({x:((i*47)%90)/100+.05,y:((i*31)%30)/100,a:((i*53)%80-40)/50,col:Object.values(LANG_COLOR)[i%7]}));
+function lairGiantBox(W,H){ const S=Math.min(H*.58,W*.5); return {S,x:W/2,feet:H*.66+S*.03}; }
+function drawLair(c,W,H,t){
+  if(W<4||H<4) return;
+  const P=4, w=Math.ceil(W/P), h=Math.ceil(H/P);
+  if(lairLo.width!==w||lairLo.height!==h){ lairLo.width=w; lairLo.height=h; }
+  const x=lairLo.getContext("2d"); x.imageSmoothingEnabled=false;
+  const gy=Math.round(h*.7);
+  const g=x.createLinearGradient(0,0,0,gy); g.addColorStop(0,"#1a1030"); g.addColorStop(.6,"#55305a"); g.addColorStop(1,"#d9744a");
+  x.fillStyle=g; x.fillRect(0,0,w,gy);
+  x.fillStyle="#ffe0a0"; x.beginPath(); x.arc(w*.18,h*.22,h*.05,0,7); x.fill();
+  x.fillStyle="#2a1d30"; RUINS.forEach(r=>{ const bw=Math.max(2,Math.round(r.w*w)), bh=Math.ceil(r.h*h*.6), bx=Math.round(r.x*w); x.fillRect(bx,gy-bh,bw,bh); });
+  x.fillStyle="#1d1626"; x.fillRect(0,gy,w,h-gy);
+  // giant footprints stamped into the ground
+  [[.12,.84],[.3,.92],[.76,.86],[.92,.94]].forEach(([fx_,fy_])=>{ x.fillStyle="#130e1a"; x.beginPath(); x.ellipse(fx_*w,fy_*h,w*.045,h*.025,0,0,7); x.fill(); [-1,0,1].forEach(k=>{ x.beginPath(); x.arc(fx_*w+k*w*.02,fy_*h-h*.035,w*.008,0,7); x.fill(); }); });
+  // the heap: what used to be the page
+  const cx=w/2, top=Math.round(h*.6);
+  x.fillStyle="#3a2d40"; x.beginPath(); x.moveTo(cx-w*.36,gy+h*.06); x.quadraticCurveTo(cx-w*.2,top,cx,top-2); x.quadraticCurveTo(cx+w*.2,top,cx+w*.36,gy+h*.06); x.fill();
+  LAIR_BITS.forEach(b=>{ x.save(); x.translate(Math.round(cx+(b.x-.5)*w*.6),Math.round(top+6+b.y*h*.25)); x.rotate(b.a); x.fillStyle="#111"; x.fillRect(-6,-4,13,9); x.fillStyle=b.col; x.fillRect(-6,-4,12,8); x.fillStyle="#eee"; x.fillRect(-4,-2,7,2); x.restore(); });
+  x.fillStyle="#444"; x.fillRect(Math.round(cx+w*.18),top+14,22,16); x.fillStyle="#0b0f0b"; x.fillRect(Math.round(cx+w*.18)+2,top+16,18,12); x.fillStyle="#7a8a7a"; x.fillRect(Math.round(cx+w*.18)+6,top+18,1,6); x.fillRect(Math.round(cx+w*.18)+7,top+23,5,1);
+  x.save(); x.translate(Math.round(cx-w*.22),top+20); x.rotate(.2); x.fillStyle="#1a1a1a"; x.fillRect(-2,-8,52,13); x.fillStyle="#ff4f9a"; x.font="bold 9px monospace"; x.textBaseline="middle"; x.fillText("<{chimi}>",1,-1); x.restore();
+  x.fillStyle="#ffd23b"; x.fillRect(Math.round(cx+w*.3),gy+8,6,2); x.fillRect(Math.round(cx+w*.3)+5,gy+6,2,3); x.fillRect(Math.round(cx+w*.3)-2,gy+9,3,2);   // the banana peel. the culprit.
+  c.imageSmoothingEnabled=false; c.clearRect(0,0,W,H); c.drawImage(lairLo,0,0,w*P,h*P);
+  // the giant, breathing slowly in his sleep (or shrinking back down)
+  const B=lairGiantBox(W,H); let S=B.S;
+  if(lairShrink>=0){ S=Math.max(0,B.S*(1-lairShrink)); }
+  if(S>2) drawGiant(c,B.x,B.feet,S,lairNap?"sleepy":"surprised",.25+.1*Math.sin(t/900),1+.025*Math.sin(t/900));
+  if(lairNap&&lairShrink<0){ c.save(); c.font="14px 'Press Start 2P', monospace"; for(let i=0;i<3;i++){ const p=(t/2600+i/3)%1; c.globalAlpha=1-p; c.fillStyle="#e8e6ff"; c.fillText("z",B.x+S*.25+p*60+Math.sin(p*7)*8,B.feet-S*.85-p*90); } c.restore(); }
+  drawSay(c,B.x,B.feet-S*.95);
+}
+function lairLoop(cv){
+  let nextSnore=performance.now()+9000;
+  const onClick=e=>{ const W=vw(), H=vh(), B=lairGiantBox(W,H), r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    if(x>B.x-B.S*.45&&x<B.x+B.S*.45&&y>B.feet-B.S&&y<B.feet) lairPoke(); };
+  cv.addEventListener("click",onClick);
+  cv.style.cursor="pointer";
+  (function f(t){
+    if(!monsterMode||!cv.isConnected) return;
+    const d=devicePixelRatio||1, W=vw(), H=vh();
+    if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){ cv.width=Math.round(W*d); cv.height=Math.round(H*d); }
+    const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); drawLair(c,W,H,t);
+    if(!cinematic&&lairNap&&t>nextSnore){ nextSnore=t+18000+Math.random()*8000; cs(LAIR_SNORES[Math.random()*LAIR_SNORES.length|0],3400); }
+    requestAnimationFrame(f);
+  })(performance.now());
+}
+function enterLair(immediate){
+  monsterMode=true; save.monsterState="lair"; save.lairAt=save.lairAt||Date.now(); persist();
+  document.body.classList.add("lair");
+  closeCart(); $("#achModal").hidden=true; $("#themePop").hidden=true; $("#saver").hidden=true;
+  WAR.anims.forEach(a=>a.cancel()); WAR.anims=[];
+  minis.splice(0).forEach(m=>m.cv.remove());
+  window.scrollTo(0,0);
+  resetChangoEl(); chango.el.hidden=true;   // he's the giant on the pile now
+  lairNap=!!immediate; lairShrink=-1;
+  let w=$("#lair"); if(!w){ w=document.createElement("div"); w.id="lair"; document.body.appendChild(w); }
+  const days=Math.floor((Date.now()-save.lairAt)/864e5);
+  w.innerHTML=`<canvas></canvas><div class="wbar"><span>🐒 <b>GIGA-CHANGO'S NEST</b></span><span class="dim">the page was stomped flat · ${days?days+(days>1?" days ago":" day ago"):"today"}</span><span class="sp"></span><span class="dim">poke the big guy to wake him</span></div>`;
+  lairLoop(w.querySelector("canvas"));
+}
+function lairPoke(){
+  if(cinematic||lairShrink>=0) return;
+  save.lairPokes=(save.lairPokes||0)+1; persist();
+  const n=save.lairPokes; tone(120+n*8,.12,"triangle",.05); WAR.shake=0;
+  const L={1:"*snort* ...huh? wha?",3:"five more minutes...",6:"...oh no. did i do all this?",10:"i feel... smaller? no. still huge.",15:"the banana's wearing off! keep poking!",20:"i can almost fit through a door again!",24:"one more poke and i'm back to normal!"};
+  lairNap=false; clearTimeout(lairPoke.t); lairPoke.t=setTimeout(()=>{ if(lairShrink<0) lairNap=true; },6000);
+  if(L[n]) cs(L[n],2800);
+  if(n>=LAIR_GOAL) shrinkBack();
+}
+async function shrinkBack(){
+  cinematic=true; cs("whoa whoa WHOA—",1400);
+  sweep(600,1800,1.4,"triangle",.04);
+  const t0=performance.now();
+  await new Promise(r=>{ (function f(t){ lairShrink=Math.min(1,(t-t0)/1400); if(lairShrink<1) requestAnimationFrame(f); else r(); })(t0); });
+  [523,659,784,1047].forEach((f,i)=>tone(f,.12,"square",.04,i*.1));
+  rebuildPage("monster");
+}
+
+/* --- devtools escape hatch for testing ---
+   chimiMonster.start()   → feed chango the golden banana now
+   chimiMonster.reset()   → forget it ever happened (normal page, normal-size chango) */
+window.chimiMonster={start:()=>gigaChango(),reset:()=>{ delete save.monsterState; delete save.lairAt; save.lairPokes=0; persist(); location.reload(); }};
+
 /* ================= misc ================= */
 new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) unlock("explore"); }),{threshold:.9}).observe($("#foot"));
 $("#yr").textContent=new Date().getFullYear();
@@ -2433,13 +3646,33 @@ async function refresh(){
 applyTheme(); render(); renderActivity(); hud(); refresh().then(()=>{ renderActivity(); refreshEvents(); }); refreshFriends();
 
 // the void is forever: if it already happened, you wake up in it (no boot screen)
-if(save.voidState==="void"){
+// ...and so is the wasteland: if the bomb already dropped, you wake up in it
+if(save.nukeState==="waste"){
+  const b=$("#boot"); if(b) b.remove();
+  if(!booted){ booted=true; startHero(); }
+  enterWaste(true);
+} else if(save.monsterState==="lair"||save.monsterState==="rampage"){
+  // giga-chango already happened: the page is flat and he's asleep on it
+  const b=$("#boot"); if(b) b.remove();
+  if(!booted){ booted=true; startHero(); }
+  enterLair(true);
+} else if(save.alienState==="zoo"||save.alienState==="beam"){
+  // the saucer already came: you wake up in the zoo
+  const b=$("#boot"); if(b) b.remove();
+  if(!booted){ booted=true; startHero(); }
+  enterZoo(true);
+} else if(save.robotState==="ruins"||save.robotState==="war"){
+  // the war already happened (or you left mid-battle): the page is rubble
+  const b=$("#boot"); if(b) b.remove();
+  if(!booted){ booted=true; startHero(); }
+  enterRuins(true);
+} else if(save.voidState==="void"){
   const b=$("#boot"); if(b) b.remove();
   if(!booted){ booted=true; startHero(); }
   enterVoid(true);
-} else if(!save.voidState && ACH.every(a=>save.ach[a[0]])){
-  // everything was already unlocked on a previous visit: the black hole comes for you
-  setTimeout(()=>{ if(booted) blackHole(); else { const w=setInterval(()=>{ if(booted){ clearInterval(w); setTimeout(blackHole,2500); } },300); } },3000);
+} else if(!endingDone() && ACH.every(a=>save.ach[a[0]])){
+  // everything was already unlocked on a previous visit: the ending comes for you
+  setTimeout(()=>{ if(booted) ending100(); else { const w=setInterval(()=>{ if(booted){ clearInterval(w); setTimeout(ending100,2500); } },300); } },3000);
 }
 </script>
 </body>
