@@ -320,6 +320,36 @@
   .bubble b{color:#7a1f4a}
   .ch-x{pointer-events:auto;position:absolute;right:-6px;bottom:52px;width:18px;height:18px;font-size:10px;line-height:1;background:#000;color:var(--dim);border:1px solid var(--line);cursor:pointer;opacity:0;transition:opacity .2s}
   .chango:hover .ch-x{opacity:1}
+  .emo{position:absolute;right:56px;bottom:40px;font-family:var(--px);font-size:13px;color:var(--gold);text-shadow:2px 2px 0 #000;opacity:0;pointer-events:none;white-space:nowrap}
+  .emo.pop{animation:emo 2.2s ease-out forwards}
+  @keyframes emo{0%{opacity:0;transform:translateY(8px) scale(.4)}12%{opacity:1;transform:translateY(-6px) scale(1.25)}22%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+  .chango.crazy{z-index:95}
+  .chango.crazy .ch-x,.chango.crazy .emo{display:none}
+  .chango.crazy canvas,.chango.crazy.talk canvas,.chango.crazy.hop canvas{animation:run .16s steps(2) infinite}
+  @keyframes run{0%{transform:scaleX(var(--fx,1)) translateY(0) rotate(-8deg)}50%{transform:scaleX(var(--fx,1)) translateY(-8px) rotate(8deg)}}
+  .chango.crazy .bubble{font-family:var(--px);font-size:10px;background:var(--gold)}
+  .chango canvas{cursor:grab}
+  .chango.left{align-items:flex-start}
+  .chango.left .bubble{transform-origin:bottom left}
+  .chango.left .bubble::after{right:auto;left:22px;border-right-color:transparent;border-left-color:#000}
+  .chango.left .emo{right:auto;left:56px}
+  .chango.left .ch-x{right:auto;left:48px}
+  .chango.left .ch-feed{right:auto;left:64px}
+  .chango.walking canvas,.chango.walking.talk canvas{animation:walk .34s steps(2) infinite}
+  @keyframes walk{0%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
+  .chango.held canvas,.chango.held.talk canvas,.chango.held.hop canvas{animation:dangle .45s ease-in-out infinite;cursor:grabbing}
+  @keyframes dangle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+  .ch-feed{pointer-events:auto;position:absolute;right:64px;bottom:0;width:30px;height:30px;font-size:17px;line-height:1;background:var(--panel);border:2px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer;opacity:0;transition:opacity .2s,transform .1s}
+  .ch-feed:hover{transform:translateY(-2px) rotate(-12deg)}
+  .chango:hover .ch-feed{opacity:1}
+  .chango.crazy .ch-feed,.chango.held .ch-feed,.chango.held .ch-x{display:none}
+  @media (hover:none){.ch-x,.ch-feed{opacity:1}}
+  .fly-nana{position:fixed;left:0;top:0;z-index:96;font-size:24px;pointer-events:none}
+  .mini-monkey{position:fixed;left:0;top:0;width:48px;height:48px;z-index:88;image-rendering:pixelated;cursor:grab;filter:drop-shadow(3px 3px 0 #000)}
+  .mini-monkey.held{cursor:grabbing;animation:dangle .45s ease-in-out infinite}
+  .dust{position:fixed;width:6px;height:6px;background:#c9a07a;z-index:89;pointer-events:none;animation:dust .65s ease-out forwards}
+  .dust.nana{background:none;width:auto;height:auto;font-size:18px}
+  @keyframes dust{to{opacity:0;transform:translate(var(--dx,0),-16px) scale(.3)}}
 
   /* theme picker */
   .hud-btns{position:relative}
@@ -509,7 +539,9 @@
 
 <div id="chango" class="chango">
   <div class="bubble" id="bubble" role="status"></div>
+  <span class="emo" id="emo" aria-hidden="true"></span>
   <canvas id="changoCv" width="60" height="60" title="chango (click me)"></canvas>
+  <button class="ch-feed" id="changoFeed" title="give chango a banana">🍌</button>
   <button class="ch-x" id="changoX" title="send chango away (type 'chango' in the terminal to bring back)">✕</button>
 </div>
 
@@ -552,6 +584,8 @@
 const USER = "chimithechango";
 let profile = {name:"<{chimi}>",bio:"usually solo game/software dev\ni make stuff\ni mainly use lua and html.",
   public_repos:10,followers:1,following:4,created_at:"2025-11-24T21:32:11Z"};
+// repos that shouldn't show up as cartridges (this site's own repo)
+const HIDDEN_REPOS = ["profile", "chimithechango.github.io", "chimithechango"];
 let repos = [
  {name:"chimiNES",language:"HTML",stargazers_count:2,size:1067,created_at:"2026-10-17",pushed_at:"2026-11-27",homepage:"https://chimithechango.github.io/chimiNES/",description:"chimiNES is a browser-based NES emulator powered by JSNES, featuring customizable themes, adjustable screen scaling, playback speed controls, color rendering options, and experimental zapper support."},
  {name:"Wasteland-RPG",language:"JavaScript",stargazers_count:1,size:583,created_at:"2026-11-16",pushed_at:"2026-11-16",homepage:"https://chimithechango.github.io/Wasteland-RPG/",description:"An HTML-based RPG heavily inspired by the Fallout series in terms of UI and the overall game."},
@@ -612,6 +646,12 @@ const ACH = [
  ["snoop","🔍","SNOOP","Find the hidden file"],
  ["roll","↻","DO A BARREL ROLL","...do a barrel roll"],
  ["owl","☾","NIGHT OWL","Visit between midnight and 5am"],
+ ["crazy","🐒","MONKEY BUSINESS","Drive Chango absolutely bananas"],
+ ["catch","✋","GOTCHA","Catch Chango mid-rampage"],
+ ["feed","🍌","FEEDING TIME","Feed Chango 10 bananas"],
+ ["scratch","♥","HEAD SCRATCHES","Give Chango 3 head scratches"],
+ ["yeet","⤴","YEET","Throw a Chango. Hard."],
+ ["army","👑","MONKEY ARMY","Summon 10 or more Changos"],
  ["hundred","♛","100% RUN","Unlock every other achievement"]
 ];
 
@@ -799,7 +839,7 @@ const visible = () => repos.filter(r => filter==="ALL" || (filter==="PLAYABLE" ?
 function render(){
   const stars=repos.reduce((a,r)=>a+r.stargazers_count,0), dAge=daysAgo(profile.created_at);
   $("#lvl").textContent="LV "+Math.max(1,Math.floor(dAge/30));
-  const st=[["REPOS",profile.public_repos,"var(--lime)",profile.public_repos/12],["STARS",stars,"var(--gold)",stars/15],
+  const st=[["REPOS",repos.length,"var(--lime)",repos.length/12],["STARS",stars,"var(--gold)",stars/15],
     ["FOLLOWERS",profile.followers,"var(--pink)",Math.max(.08,profile.followers/10)],["FOLLOWING",profile.following,"var(--cyan)",profile.following/10],
     ["DAYS PLAYED",dAge,"var(--violet)",Math.min(1,dAge/730)]];
   $("#stats").innerHTML=st.map(([l,n,c,w])=>`<div class="stat" style="--c:${c}" data-n="${n}" data-w="${Math.min(100,w*100)}%"><div class="n">${booted?n:0}</div><div class="l">${l}</div><div class="hp"><i style="width:${booted?Math.min(100,w*100):0}%"></i></div></div>`).join("");
@@ -995,7 +1035,7 @@ const CMDS = {
   play:a=>{ const r=a?findRepo(a):repos.find(x=>x.homepage); if(!r) return tprint(`play: ${esc(a)}: no such cartridge`,"err");
     if(!r.homepage) return tprint(`${esc(r.name)} isn't playable in the browser. playable: ${repos.filter(x=>x.homepage).map(x=>`<span class="k">${esc(x.name)}</span>`).join(", ")}`,"err");
     tprint(`booting ${esc(r.name)}...`,"dim"); openCart.next="play"; setTimeout(()=>openCart(r),250); },
-  whoami:()=>tprint(`<span class="k">${esc(profile.name||"chimi")}</span> (@${USER})<br>${esc(profile.bio||"").replace(/\r?\n/g," · ")}<br><span class="dim">joined ${fmt(profile.created_at)} · ${profile.public_repos} repos · ${profile.followers} follower${profile.followers===1?"":"s"}</span>`),
+  whoami:()=>tprint(`<span class="k">${esc(profile.name||"chimi")}</span> (@${USER})<br>${esc(profile.bio||"").replace(/\r?\n/g," · ")}<br><span class="dim">joined ${fmt(profile.created_at)} · ${repos.length} repos · ${profile.followers} follower${profile.followers===1?"":"s"}</span>`),
   neofetch:()=>tprint(`<div style="display:flex;gap:24px;flex-wrap:wrap"><pre>   ▄▄▄▄▄▄▄
   █ ▄   ▄ █
   █  ▀▀▀  █
@@ -1305,32 +1345,401 @@ const HINTS={
  friend:()=>"you could... talk to me more. click me!",
  saver:()=>"what happens if you just... stop moving for a minute?"
 };
+const PAL={b:"#8b5a2b",f:"#f0c890",t:"#f0c890",e:"#fff",p:"#111",m:"#6b2a10",d:"#3a200c",h:"#ff4f9a"};
+const CRAZY_LINES=["AAAAAAAAA!!!","WHEEEEEE","BANANA MODE ACTIVATED 🍌","CAN'T STOP WON'T STOP","OOK OOK OOK OOK","catch me if you can!!","too many clicks. TOO MANY.","🍌🍌🍌🍌🍌","zoom zoom","I SEE COLORS"];
+const vw = () => document.documentElement.clientWidth, vh = () => document.documentElement.clientHeight;
+function drawMonkey(x,face,look,blink,P){
+  x.clearRect(0,0,60,60);
+  CH_MAP.forEach((row,y)=>[...row].forEach((c,i)=>{ if(c===".") return; x.fillStyle=P[c==="e"||c==="p"||c==="m"?"f":c]; x.fillRect(i*5,y*5,5,5); }));
+  const closed=blink||face==="happy"||face==="sleepy";
+    [[15,15],[35,15]].forEach(([ex,ey],k)=>{
+      if(face==="love"){ x.fillStyle=P.h; x.fillRect(ex,ey+1,4,4); x.fillRect(ex+6,ey+1,4,4); x.fillRect(ex+1,ey+4,8,3); x.fillRect(ex+3,ey+7,4,2); return; }
+      if(face==="dizzy"){ x.fillStyle=P.d; for(let j=0;j<5;j++){ x.fillRect(ex+j*2,ey+j*2,2,2); x.fillRect(ex+8-j*2,ey+j*2,2,2); } return; }
+      if(closed){ x.fillStyle=P.d;
+        if(face==="happy"){ x.fillRect(ex,ey+5,3,3); x.fillRect(ex+3,ey+2,4,3); x.fillRect(ex+7,ey+5,3,3); }
+        else x.fillRect(ex,ey+5,10,3);
+        return; }
+      x.fillStyle=P.e; x.fillRect(ex,ey,10,10);
+      const s=face==="surprised"?3:5, o=look;
+      x.fillStyle=P.p; x.fillRect(Math.round(ex+(10-s)/2+o.x*(10-s)/2), Math.round(ey+(10-s)/2+o.y*(10-s)/2), s, s);
+      if(face==="confused"&&k===1){ x.fillStyle=P.f; x.fillRect(ex,ey,10,4); x.fillStyle=P.d; x.fillRect(ex,ey+3,10,2); }
+    });
+    if(face==="angry"){ x.fillStyle=P.d; x.fillRect(13,9,5,3); x.fillRect(18,11,6,3); x.fillRect(42,9,5,3); x.fillRect(36,11,6,3); }
+    x.fillStyle=P.m;
+    if(face==="happy"||face==="love"){ x.fillRect(20,30,20,4); x.fillRect(24,34,12,4); }
+    else if(face==="surprised"||face==="dizzy"){ x.fillRect(25,30,10,9); }
+    else if(face==="angry"){ x.fillRect(22,33,16,3); }
+    else if(face==="sleepy"){ x.fillRect(26,33,8,3); }
+    else if(face==="confused"){ x.fillRect(22,32,7,3); x.fillRect(29,34,9,3); }
+    else { x.fillRect(25,30,10,5); }
+}
 const chango={
-  el:$("#chango"), cv:$("#changoCv"), t:null, blink:false, last:0, qi:0,
-  draw(){
-    const x=this.cv.getContext("2d"), pal={b:"#8b5a2b",f:"#f0c890",t:"#f0c890",e:"#fff",p:"#111",m:"#6b2a10"};
-    x.clearRect(0,0,60,60);
-    CH_MAP.forEach((row,y)=>[...row].forEach((c,i)=>{ if(c===".") return; let k=c; if(this.blink&&(k==="e"||k==="p")) k=y===3?"f":"b"; x.fillStyle=pal[k]; x.fillRect(i*5,y*5,5,5); }));
-  },
+  el:$("#chango"), cv:$("#changoCv"), t:null, et:null, blink:false, last:0, qi:0,
+  face:"normal", look:{x:0,y:0}, crazy:false, returning:false, hover:false,
+  draw(){ drawMonkey(this.cv.getContext("2d"),this.face,this.look,this.blink,PAL); },
   say(msg,ms=4800){
     if(!save.chango) return;
     const b=$("#bubble"); b.innerHTML=msg; b.classList.add("show"); this.el.classList.add("talk");
     clearTimeout(this.t); this.t=setTimeout(()=>{ b.classList.remove("show"); this.el.classList.remove("talk"); },ms);
     this.last=Date.now(); tone(880+Math.random()*400,.03,"square",.012);
   },
-  hop(){ this.el.classList.remove("hop"); void this.el.offsetWidth; this.el.classList.add("hop"); }
+  hop(){ this.el.classList.remove("hop"); void this.el.offsetWidth; this.el.classList.add("hop"); },
+  emote(face,icon,ms=2200){
+    if(this.crazy||!save.chango) return;
+    this.face=face; this.draw();
+    const e=$("#emo"); e.textContent=icon; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop");
+    clearTimeout(this.et); this.et=setTimeout(()=>{ this.face=this.hover?"happy":"normal"; this.draw(); },ms);
+  },
+  /* the eyes follow the cursor */
+  track(){
+    if(this.crazy||this.el.hidden||this.walkV) return;   // while walking he watches where he's going
+    const r=this.cv.getBoundingClientRect(), dx=mouse.x-(r.left+30), dy=mouse.y-(r.top+20), d=Math.hypot(dx,dy)||1, k=Math.min(1,d/90);
+    const nx=Math.round(dx/d*k*2)/2, ny=Math.round(dy/d*k*2)/2;
+    if(nx!==this.look.x||ny!==this.look.y){ this.look={x:nx,y:ny}; this.draw(); }
+  },
+  /* click him too much and he loses it */
+  crazyGo(){
+    if(this.crazy||this.returning) return;
+    this.crazy=true; clearTimeout(this.et); this.face="dizzy"; this.draw();
+    const el=this.el, cv=this.cv, r=cv.getBoundingClientRect();
+    let x=r.left, y=r.top, a=Math.PI+(Math.random()-.5), v=9, nextTurn=0, lastSay=-2000;
+    const t0=performance.now();
+    this.stopWalk&&this.stopWalk(false);
+    this.air=false; this.held=false; el.classList.remove("held");
+    el.classList.add("crazy");
+    Object.assign(el.style,{left:"0px",top:"0px",right:"auto",bottom:"auto",transition:"none"});
+    unlock("crazy"); toast("🐒 CHANGO HAS GONE BANANAS","gold");
+    [300,500,800,1200].forEach((f,i)=>tone(f,.08,"square",.03,i*.05));
+    const step=t=>{
+      if(!this.crazy) return;
+      const W=vw()-60, H=vh()-60;
+      const dx=x+30-mouse.x, dy=y+30-mouse.y, d=Math.hypot(dx,dy);
+      if(d<150){ a=Math.atan2(dy,dx)+(Math.random()-.5)*.7; v=Math.min(16,v+.7); }       // flee the cursor
+      else if(t>nextTurn){ a+=(Math.random()-.5)*2.4; nextTurn=t+220+Math.random()*450; v=7+Math.random()*6; }
+      x+=Math.cos(a)*v; y+=Math.sin(a)*v;
+      if(x<0||x>W){ a=Math.PI-a; x=Math.max(0,Math.min(W,x)); tone(180,.04,"square",.025); }
+      if(y<56||y>H){ a=-a; y=Math.max(56,Math.min(H,y)); tone(220,.04,"square",.025); }
+      cv.style.setProperty("--fx",Math.cos(a)<0?-1:1);
+      el.classList.toggle("left",x<300);
+      el.style.transform=`translate(${x-cv.offsetLeft}px,${y-cv.offsetTop}px)`;
+      if(Math.random()<.4) dust(x+30+(Math.random()*16-8),y+54);
+      if(t-lastSay>1200){ lastSay=t; this.say(CRAZY_LINES[Math.floor(Math.random()*CRAZY_LINES.length)],1050); }
+      if(Math.random()<.05) tone(500+Math.random()*1100,.05,"square",.02);
+      if(t-t0>9000) return this.crazyStop(false);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },
+  crazyStop(caught){
+    if(!this.crazy) return;
+    this.crazy=false; this.returning=true;
+    const el=this.el, cv=this.cv;
+    el.classList.remove("left");
+    const tx=vw()-18-60-cv.offsetLeft, ty=vh()-16-60-cv.offsetTop;
+    if(caught){
+      this.face="surprised"; this.draw(); this.say("HEY! put me down!! ...okay fine, you win.",3000);
+      unlock("catch"); addXP(25); [1047,1319,1568].forEach((f,i)=>tone(f,.1,"square",.035,i*.08));
+    } else { this.face="dizzy"; this.draw(); this.say("...i'm okay. 😵‍💫",3000); [600,450,300,200].forEach((f,i)=>tone(f,.12,"triangle",.04,i*.12)); }
+    el.style.transition="transform .8s cubic-bezier(.3,1.3,.5,1)";
+    el.style.transform=`translate(${tx}px,${ty}px)`;
+    setTimeout(()=>{
+      el.classList.remove("crazy","free"); el.removeAttribute("style"); cv.style.removeProperty("--fx"); this.free=false;
+      this.returning=false; this.face="dizzy"; this.draw();
+      setTimeout(()=>{ if(!this.crazy){ this.face="normal"; this.draw(); } },1800);
+    },820);
+  }
 };
+function dust(x,y){
+  const d=document.createElement("div"); d.className="dust"; d.style.left=x+"px"; d.style.top=y+"px"; d.style.setProperty("--dx",(Math.random()*20-10)+"px");
+  if(Math.random()<.06){ d.textContent="🍌"; d.classList.add("nana"); }
+  document.body.appendChild(d); setTimeout(()=>d.remove(),650);
+}
 chango.draw();
-setInterval(()=>{ chango.blink=true; chango.draw(); setTimeout(()=>{ chango.blink=false; chango.draw(); },140); },3200);
+setInterval(()=>{ if(chango.crazy) return; chango.blink=true; chango.draw(); setTimeout(()=>{ chango.blink=false; chango.draw(); },140); },3200);
 chango.el.hidden=!save.chango;
+let changoRaf=0;
+addEventListener("pointermove",()=>{ if(!changoRaf) changoRaf=requestAnimationFrame(()=>{ changoRaf=0; chango.track(); }); },{passive:true});
+chango.cv.addEventListener("pointerenter",()=>{ chango.hover=true; if(!chango.crazy&&chango.face==="normal"){ chango.face="happy"; chango.draw(); } });
+chango.cv.addEventListener("pointerleave",()=>{ chango.hover=false; if(!chango.crazy&&chango.face==="happy"){ chango.face="normal"; chango.draw(); } });
+
+// random emotes
+const EMOTES=[["happy","♪"],["love","♥"],["surprised","!"],["confused","?"],["angry","💢"],["happy","★"],["love","🍌"],["surprised","!?"]];
+setInterval(()=>{
+  if(!booted||chango.crazy||chango.returning||!save.chango||!$("#saver").hidden||Math.random()<.4) return;
+  if(Date.now()-idleAt>20000) return chango.emote("sleepy","z z Z",4000);
+  const [f,i]=EMOTES[Math.floor(Math.random()*EMOTES.length)]; chango.emote(f,i);
+},6500);
+
+/* ---------- physics + dragging (shared by chango and his clones) ---------- */
+function physics(b,floorY){
+  b.vy+=.7; b.x+=b.vx; b.y+=b.vy; b.vx*=.995;
+  const W=vw()-b.size; let hit=0;
+  if(b.x<0){ b.x=0; hit=Math.abs(b.vx); b.vx=-b.vx*.6; } else if(b.x>W){ b.x=W; hit=Math.abs(b.vx); b.vx=-b.vx*.6; }
+  if(b.y<0){ b.y=0; hit=Math.max(hit,Math.abs(b.vy)); b.vy=-b.vy*.5; }
+  if(b.y>=floorY){
+    b.y=floorY;
+    if(Math.abs(b.vy)>3){ hit=Math.max(hit,Math.abs(b.vy)*.6); b.vy=-b.vy*.45; b.vx*=.8; }
+    else { b.vy=0; b.vx*=.75; if(Math.abs(b.vx)<.3){ b.vx=0; return {hit,landed:true}; } }
+  }
+  return {hit,landed:false};
+}
+function dragify(target,b){
+  let down=false,moved=false,sx=0,sy=0,ox=0,oy=0,lx=0,ly=0,lt=0;
+  target.style.touchAction="none";
+  target.addEventListener("pointerdown",e=>{
+    if(e.button!==0||(b.canGrab&&!b.canGrab())) return;
+    const r=target.getBoundingClientRect(); down=true; moved=false;
+    sx=lx=e.clientX; sy=ly=e.clientY; ox=e.clientX-r.left; oy=e.clientY-r.top; lt=performance.now();
+    try{ target.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  target.addEventListener("pointermove",e=>{
+    if(!down) return;
+    if(!moved){ if(Math.hypot(e.clientX-sx,e.clientY-sy)<6) return; moved=true; b.held=true; b.air=false; b.vx=b.vy=0; b.onGrab&&b.onGrab(); }
+    const t=performance.now(), dt=Math.max(4,t-lt)/16.7;
+    b.vx=b.vx*.4+(e.clientX-lx)/dt*.6; b.vy=b.vy*.4+(e.clientY-ly)/dt*.6; lx=e.clientX; ly=e.clientY; lt=t;
+    b.x=e.clientX-ox; b.y=e.clientY-oy; b.place(); b.onDrag&&b.onDrag(Math.hypot(b.vx,b.vy));
+  });
+  const up=()=>{
+    if(!down) return; down=false; if(!moved) return;
+    if(performance.now()-lt>90){ b.vx=0; b.vy=0; }
+    b.vx=Math.max(-40,Math.min(40,b.vx)); b.vy=Math.max(-40,Math.min(40,b.vy));
+    b.held=false; b.air=true; b.justDragged=true; setTimeout(()=>b.justDragged=false,40);
+    b.onDrop&&b.onDrop(Math.hypot(b.vx,b.vy)); startLoop();
+  };
+  target.addEventListener("pointerup",up); target.addEventListener("pointercancel",up);
+}
+let looping=false;
+function startLoop(){ if(!looping){ looping=true; requestAnimationFrame(physLoop); } }
+function physLoop(t){
+  DT=lastFrame?Math.min(3,(t-lastFrame)/16.67):1; lastFrame=t;
+  let active=false;
+  if(chango.walkStep(t)) active=true;
+  if(chango.air&&!chango.held&&!chango.crazy&&vh()>120){
+    active=true; const r=physics(chango,chango.floor()); chango.place();
+    if(r.hit>18) chango.ouch();
+    if(r.landed){ chango.air=false; chango.landed(); }
+  }
+  if(minis.length){ active=true; minis.forEach(m=>m.update(t)); }
+  if(active) requestAnimationFrame(physLoop); else { looping=false; lastFrame=0; }
+}
+
+/* ---------- chango: grab, throw, feed, scratch ---------- */
+Object.assign(chango,{
+  free:false, air:false, held:false, x:0, y:0, vx:0, vy:0, size:60, shake:0, justDragged:false, lastOuch:0,
+  floor(){ return vh()-16-60; },
+  place(){ this.el.classList.toggle("left",this.x<300); this.el.style.transform=`translate(${this.x-this.cv.offsetLeft}px,${this.y-this.cv.offsetTop}px)`; },
+  goFree(){
+    if(this.free) return; const r=this.cv.getBoundingClientRect(); this.x=r.left; this.y=r.top; this.free=true;
+    this.el.classList.add("free"); Object.assign(this.el.style,{left:"0px",top:"0px",right:"auto",bottom:"auto",transition:"none"}); this.place();
+  },
+  goHome(){
+    if(!this.free||this.crazy) return; this.stopWalk(false); this.air=false; this.returning=true; const el=this.el;
+    el.classList.remove("left"); el.style.transition="transform .9s cubic-bezier(.3,1.2,.5,1)";
+    el.style.transform=`translate(${vw()-18-60-this.cv.offsetLeft}px,${vh()-16-60-this.cv.offsetTop}px)`;
+    setTimeout(()=>{ el.removeAttribute("style"); el.classList.remove("free"); this.free=false; this.returning=false; },920);
+  },
+  canGrab(){ if(this.crazy){ this.crazyStop(true); return false; } return !this.returning&&save.chango; },
+  onGrab(){
+    this.stopWalk(false); this.goFree(); this.shake=0; clearTimeout(this.et); this.face="surprised"; this.draw(); this.el.classList.add("held");
+    this.say(["whoa!","hey! put me down!","wheee~","where are we going?","i can fly!!"][Math.floor(Math.random()*5)],1600);
+    tone(900,.06,"square",.03);
+  },
+  onDrag(speed){
+    if(speed>26) this.shake++;
+    if(this.shake===30){ this.face="dizzy"; this.draw(); this.say("STOP SHAKING ME 😵‍💫",1800); tone(150,.2,"sawtooth",.03); }
+  },
+  onDrop(speed){
+    this.el.classList.remove("held");
+    if(speed>22){ unlock("yeet"); this.say("WHEEEEEEEEE!",1400); [500,700,900].forEach((f,i)=>tone(f,.06,"square",.025,i*.05)); }
+    if(this.shake<30){ this.face="surprised"; this.draw(); }
+  },
+  ouch(){
+    const now=Date.now(); if(now-this.lastOuch<500) return; this.lastOuch=now;
+    this.face="dizzy"; this.draw(); this.say(["OW!","bonk.","my head...","that's gonna leave a mark"][Math.floor(Math.random()*4)],1400);
+    tone(110,.1,"square",.04); dust(this.x+30,this.y+30);
+  },
+  landed(){
+    this.hop(); const dizzy=this.face==="dizzy"||this.shake>=30;
+    this.emote(dizzy?"dizzy":"happy",dizzy?"@_@":"★",dizzy?2400:1400);
+    if(!dizzy&&Math.random()<.5) this.say(["stuck the landing.","10/10 landing.","i meant to do that.","safe!"][Math.floor(Math.random()*4)],1600);
+  }
+});
+dragify(chango.cv,chango);
+
+/* ---------- chango wanders around on his own ---------- */
+let DT=1, lastFrame=0;   // DT = frame time relative to 60fps, so walking speed is the same on any monitor
+Object.assign(chango,{
+  walkV:0, walkUntil:0,
+  canWander(){
+    return booted&&save.chango&&!this.el.hidden&&vw()>120&&vh()>120&&!this.crazy&&!this.held&&!this.air&&!this.returning&&!this.hover
+      &&$("#saver").hidden&&$("#console").hidden&&Date.now()-idleAt<20000&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  },
+  startWalk(){
+    if(!this.canWander()) return;
+    this.goFree(); this.y=this.floor();
+    let dir = Math.random()<.25 ? (Math.sign(mouse.x-(this.x+30))||1) : (Math.random()<.5?-1:1);   // sometimes wander toward you
+    if(this.x<80) dir=1; else if(this.x>vw()-140) dir=-1;
+    this.walkV=dir*(.7+Math.random()*1.1); this.walkUntil=performance.now()+1500+Math.random()*3000;
+    this.look={x:dir,y:0}; this.draw(); this.el.classList.add("walking"); startLoop();
+  },
+  stopWalk(react=true){
+    if(!this.walkV) return;
+    this.walkV=0; this.el.classList.remove("walking"); this.track();
+    if(react&&Math.random()<.35){ const [f,i]=EMOTES[Math.floor(Math.random()*EMOTES.length)]; this.emote(f,i); }
+  },
+  walkStep(t){
+    if(!this.walkV) return false;
+    if(!this.canWander()||t>this.walkUntil){ this.stopWalk(this.canWander()); return false; }
+    this.x+=this.walkV*DT;
+    const W=vw()-60;
+    if(this.x<0||this.x>W){ this.x=Math.max(0,Math.min(W,this.x)); this.walkV=-this.walkV; this.look={x:Math.sign(this.walkV),y:0}; this.draw(); }
+    this.y=this.floor(); this.place();
+    if(Math.random()<.05) dust(this.x+30-Math.sign(this.walkV)*18,this.y+56);
+    return true;
+  }
+});
+setInterval(()=>{ if(!chango.walkV&&chango.canWander()&&Math.random()<.3) chango.startWalk(); },1200);
+addEventListener("resize",()=>{ if(chango.free&&!chango.crazy){ chango.x=Math.min(chango.x,vw()-60); chango.air=true; startLoop(); } minis.forEach(m=>m.air=true); });
+
+// feeding: a banana flies in from the 🍌 button
+function feedChango(fromX,fromY){
+  if(chango.crazy||!save.chango) return;
+  const r=chango.cv.getBoundingClientRect(), mx=r.left+30, my=r.top+34;
+  const sx=fromX??mx-90, sy=fromY??my-70;
+  const b=document.createElement("span"); b.className="fly-nana"; b.textContent="🍌"; document.body.appendChild(b);
+  b.animate([{transform:`translate(${sx-12}px,${sy-12}px) rotate(0deg)`},{transform:`translate(${(sx+mx)/2-12}px,${Math.min(sy,my)-70}px) rotate(220deg)`},{transform:`translate(${mx-12}px,${my-12}px) rotate(440deg) scale(.5)`}],{duration:480,easing:"ease-in"}).onfinish=()=>{ b.remove(); munch(); };
+  chango.face="surprised"; chango.look={x:0,y:-1}; chango.draw();
+}
+function munch(){
+  save.bananas=(save.bananas||0)+1; persist(); const n=save.bananas;
+  chango.emote("happy","nom",1600); chango.hop();
+  [0,1,2,3].forEach(i=>tone(150+Math.random()*70,.05,"square",.04,i*.11));
+  const r=chango.cv.getBoundingClientRect(); for(let i=0;i<5;i++) setTimeout(()=>dust(r.left+30+(Math.random()*16-8),r.top+38),i*80);
+  chango.say(n===10?"ten bananas. you're spoiling me. 💛":["nom nom nom","🍌 delicious.","more. MORE.",`banana #${n}. i'm keeping count.`,"thank you kindly.","*happy monkey noises*"][Math.floor(Math.random()*6)],2200);
+  if(n%5===0) addXP(5,r.left,r.top);
+  if(n>=10) unlock("feed");
+  minis.forEach(m=>{ if(!m.air&&Math.random()<.6) setTimeout(()=>{ m.setFace("love",1400); floatText("🍌?",m.x+24,m.y-4,C.gold); },Math.random()*600); });
+}
+$("#changoFeed").addEventListener("click",e=>{ e.stopPropagation(); feedChango(e.clientX,e.clientY); });
+
+// head scratches: wiggle the mouse back and forth over him
+const rub={dir:0,flips:0,t:0,cool:0};
+chango.cv.addEventListener("pointermove",e=>{
+  if(e.buttons||chango.crazy||chango.held) return;
+  const d=Math.sign(e.movementX); if(!d) return;
+  const now=performance.now(); if(now-rub.t>600) rub.flips=0;
+  if(d!==rub.dir){ rub.flips++; rub.dir=d; rub.t=now; }
+  if(rub.flips>=6&&now>rub.cool){
+    rub.flips=0; rub.cool=now+1500;
+    chango.emote("love","♥",1800);
+    for(let i=0;i<3;i++) setTimeout(()=>floatText("♥",e.clientX+(Math.random()*40-20),e.clientY-10,C.pink),i*150);
+    [0,1,2,3,4,5].forEach(i=>tone(i%2?90:110,.09,"triangle",.05,i*.09));
+    chango.say(["purrr... wait. monkeys don't purr.","ooh, right there.","10/10 scratches.","*melts*","you're my favorite visitor."][Math.floor(Math.random()*5)],2000);
+    save.scratches=(save.scratches||0)+1; persist(); if(save.scratches>=3) unlock("scratch");
+  }
+});
+
+/* ---------- summonable clones (easter egg) ---------- */
+const FURS=[["#c8902b","#ffe0a0"],["#6d6d7a","#e0d8d0"],["#c0507a","#ffd0e0"],["#2b6b8b","#a8f0ff"],["#4a2a12","#d9a870"],["#5a8b2b","#e8ffb0"],["#7a3fb0","#e6ccff"],["#8b5a2b","#f0c890"]];
+const MINI_NAMES=["bongo","mango","coco","pip","bobo","kiki","momo","taco","zuzu","nugget","biscuit","chimpy","gizmo","pickle","noodle","waffles","peanut","sprocket"];
+const minis=[];
+class Mini{
+  constructor(){
+    const [b,f]=FURS[Math.floor(Math.random()*FURS.length)];
+    this.P={...PAL,b,f,t:f}; this.name=MINI_NAMES[Math.floor(Math.random()*MINI_NAMES.length)];
+    const cv=this.cv=document.createElement("canvas"); cv.width=cv.height=60; cv.className="mini-monkey"; cv.title=this.name+" (drag me!)";
+    document.body.appendChild(cv);
+    Object.assign(this,{size:48,x:Math.random()*(vw()-48),y:-60-Math.random()*160,vx:(Math.random()-.5)*4,vy:0,air:true,held:false,
+      face:"surprised",look:{x:0,y:0},blink:false,flip:1,next:0,vwalk:0,blinkAt:performance.now()+1500+Math.random()*3000,faceUntil:0,dirty:true,justDragged:false});
+    dragify(cv,this);
+    cv.addEventListener("click",()=>{ if(!this.justDragged) this.tap(); });
+    this.place();
+  }
+  setFace(f,ms){ this.face=f; this.faceUntil=ms?performance.now()+ms:0; this.dirty=true; }
+  place(){ this.cv.style.transform=`translate(${this.x}px,${this.y}px) scaleX(${this.flip})`; }
+  onGrab(){ this.setFace("surprised"); this.cv.classList.add("held"); tone(1200+Math.random()*300,.05,"square",.02); }
+  onDrop(s){ this.cv.classList.remove("held"); if(s>22){ floatText("WHEE!",this.x+24,this.y,C.gold); unlock("yeet"); } }
+  tap(){
+    if(this.air) return; this.vy=-8-Math.random()*3; this.vx=(Math.random()-.5)*4; this.air=true;
+    const [f,i]=EMOTES[Math.floor(Math.random()*EMOTES.length)]; this.setFace(f,1500);
+    floatText(i+" "+this.name,this.x+24,this.y-4,C.gold); tone(1300+Math.random()*500,.05,"square",.025); startLoop();
+  }
+  update(t){
+    if(this.faceUntil&&t>this.faceUntil){ this.faceUntil=0; this.face="normal"; this.dirty=true; }
+    if(t>this.blinkAt){ this.blink=!this.blink; this.blinkAt=t+(this.blink?130:2500+Math.random()*3000); this.dirty=true; }
+    const dx=mouse.x-(this.x+24), dy=mouse.y-(this.y+16), d=Math.hypot(dx,dy)||1, k=Math.min(1,d/80);
+    const lx=Math.round(dx/d*k*2)/2*this.flip, ly=Math.round(dy/d*k*2)/2;   // canvas is mirrored when flipped
+    if(lx!==this.look.x||ly!==this.look.y){ this.look={x:lx,y:ly}; this.dirty=true; }
+    let bob=0;
+    if(!this.held){
+      const floor=vh()-4-48;
+      if(this.air){
+        const r=physics(this,floor);
+        if(r.hit>18){ this.setFace("dizzy",1500); floatText("💥",this.x+24,this.y,C.pink); tone(120,.08,"square",.03); }
+        if(r.landed){ this.air=false; this.next=t+300; if(this.face==="surprised") this.setFace("normal"); }
+      } else if(chango.crazy){
+        if(t>this.next){ this.vwalk=(Math.random()<.5?-1:1)*(6+Math.random()*6); this.next=t+200+Math.random()*400; if(Math.random()<.3){ this.vy=-9; this.vx=this.vwalk; this.air=true; } }
+        if(this.face!=="dizzy") this.setFace("dizzy");
+        this.x+=this.vwalk*DT; if(Math.random()<.2) dust(this.x+24,this.y+46);
+      } else {
+        if(t>this.next){
+          const r=Math.random();
+          if(r<.4) this.vwalk=(Math.random()<.5?-1:1)*(.6+Math.random()*1.8);
+          else if(r<.6) this.vwalk=0;
+          else if(r<.72){ this.vy=-(7+Math.random()*4); this.vx=(Math.random()-.5)*5; this.air=true; }
+          else if(r<.86){ const [f,i]=EMOTES[Math.floor(Math.random()*EMOTES.length)]; this.setFace(f,1600); floatText(i,this.x+24,this.y-4,C.gold); }
+          else this.vwalk=Math.sign(mouse.x-(this.x+24))*1.6;   // wander toward the cursor
+          this.next=t+900+Math.random()*2200;
+        }
+        this.x+=this.vwalk*DT;
+      }
+      if(this.x<0){ this.x=0; this.vwalk=Math.abs(this.vwalk); } else if(this.x>vw()-48){ this.x=vw()-48; this.vwalk=-Math.abs(this.vwalk); }
+      if(!this.air){ this.y=floor; if(Math.abs(this.vwalk)>.2) bob=(Math.floor(t/120)%2)*-3; }
+      const mv=this.air?this.vx:this.vwalk; if(Math.abs(mv)>.2) this.flip=mv<0?-1:1;
+    }
+    if(this.dirty){ drawMonkey(this.cv.getContext("2d"),this.face,this.look,this.blink,this.P); this.dirty=false; }
+    this.cv.style.transform=`translate(${this.x}px,${this.y+bob}px) scaleX(${this.flip})`;
+  }
+  poof(){ for(let i=0;i<8;i++) dust(this.x+24+(Math.random()*30-15),this.y+24+(Math.random()*30-15)); this.cv.remove(); }
+}
+function summonMinis(n=1){
+  n=Math.max(1,Math.min(25,parseInt(n)||1)); n=Math.min(n,40-minis.length);
+  if(n<=0){ chango.say("the monkey council says that's enough monkeys. (40 max)"); return 0; }
+  if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; }
+  for(let i=0;i<n;i++) setTimeout(()=>{ minis.push(new Mini()); startLoop(); tone(700+Math.random()*700,.06,"square",.02); },i*90);
+  setTimeout(()=>{
+    chango.emote("surprised","!?",2000);
+    chango.say(minis.length>=10?"it's a MONKEY ARMY. i am their king now. 👑":["wait... there's more of me?!","who are these guys??","oh no. clones.","family reunion!"][Math.floor(Math.random()*4)]);
+    if(minis.length>=10) unlock("army");
+  },n*90+300);
+  return n;
+}
+function dismissMinis(){ const n=minis.length; minis.splice(0).forEach(m=>m.poof()); if(n) tone(500,.15,"triangle",.04); return n; }
+// devtools easter egg: summon(5) / dismiss()
+window.summon=(n=1)=>{ const k=summonMinis(n); return k?`summoned ${k} chango${k>1?"s":""} 🐒`:"too many monkeys."; };
+window.dismiss=()=>`sent ${dismissMinis()} changos home 👋`;
+
+let changoClicks=[];
 chango.cv.addEventListener("click",()=>{
-  chango.hop(); chango.say(QUIPS[chango.qi++%QUIPS.length]);
+  if(chango.justDragged||chango.held) return;
+  if(chango.crazy){ chango.crazyStop(true); return; }
+  if(chango.returning) return;
+  const now=Date.now(); changoClicks=changoClicks.filter(t=>now-t<3500); changoClicks.push(now);
+  const n=changoClicks.length; chango.hop();
+  if(n>=8){ changoClicks=[]; chango.crazyGo(); return; }
+  if(n>=4){
+    chango.emote(n>=6?"angry":"surprised",n>=6?"💢":"!",1600);
+    chango.say(["hey!","stop poking me!","i'm warning you...","ONE MORE AND I LOSE IT"][n-4],1600);
+    tone(400+n*90,.06,"square",.03); return;
+  }
+  chango.emote("happy","♪",1400);
+  chango.say(QUIPS[chango.qi++%QUIPS.length]);
   save.talks++; persist(); if(save.talks>=5) unlock("friend");
 });
 $("#changoX").onclick=()=>{ chango.say("fine. type <b>chango</b> in the terminal if you miss me.",1800); setTimeout(()=>{ save.chango=false; persist(); chango.el.hidden=true; },1800); };
 setTimeout(()=>chango.say(save.xp>0?"welcome back, player one! 👋":"hi! i'm <b>chango</b>. click stuff. everything here does something."),2600);
 setInterval(()=>{
-  if(!booted||!save.chango||!$("#console").hidden||!$("#saver").hidden||G.state==="run"||Date.now()-chango.last<22000) return;
+  if(!booted||!save.chango||chango.crazy||chango.returning||!$("#console").hidden||!$("#saver").hidden||G.state==="run"||Date.now()-chango.last<22000) return;
   const locked=ACH.filter(a=>a[0]!=="hundred"&&!save.ach[a[0]]&&HINTS[a[0]]);
   chango.say(locked.length ? "💡 "+HINTS[locked[Math.floor(Math.random()*locked.length)][0]]() : QUIPS[Math.floor(Math.random()*QUIPS.length)]);
 },9000);
@@ -1369,7 +1778,18 @@ function endSnake(died){
   termIn.focus({preventScroll:true});
 }
 CMDS.snake=()=>startSnake();
-CMDS.chango=()=>{ save.chango=true; persist(); chango.el.hidden=false; chango.hop(); chango.say("i'm back, baby."); tprint("chango has been summoned."); };
+CMDS.chango=a=>{ save.chango=true; persist(); chango.el.hidden=false;
+  if(/crazy|bananas|run/.test(a||"")){ tprint("uh oh. you've done it now."); return setTimeout(()=>chango.crazyGo(),300); }
+  if(/home/.test(a||"")){ if(!chango.free) return tprint("chango is already home."); chango.goHome(); return tprint("chango is walking home."); }
+  chango.hop(); chango.say("i'm back, baby."); tprint("chango has been summoned. <span class='dim'>(try: chango crazy, chango home)</span>"); };
+// hidden (not listed in help): the summoning ritual
+CMDS.summon=a=>{
+  if(/clear|none|dismiss|all ?home/.test(a||"")) return CMDS.dismiss();
+  const k=summonMinis(a);
+  tprint(k?`🐒 the ritual is complete. ${k} chango${k>1?"s have":" has"} answered the call. <span class="dim">(drag them, throw them, type <span class="k">dismiss</span> to send them home)</span>`:"the monkey council says that's enough monkeys. (40 max)", k?"":"err");
+};
+CMDS.dismiss=()=>{ const n=dismissMinis(); tprint(n?`👋 sent ${n} chango${n>1?"s":""} home. poof.`:"there are no clones to dismiss. (yet.)"); };
+CMDS.feed=()=>{ if(!save.chango) return tprint("chango isn't here. type <span class='k'>chango</span> first.","err"); tprint("🍌 tossed chango a banana."); const r=termIn.getBoundingClientRect(); feedChango(r.left+40,r.top); };
 HELP.splice(HELP.length-1,0,["snake","play snake. in a terminal. obviously."],["chango","summon the mascot"]);
 addEventListener("keydown",e=>{
   if(!snake.active) return;
@@ -1501,12 +1921,12 @@ function matrixRain(){
   })(t0);
   chango.say("follow the white rabbit... or the monkey. i'm right here.");
 }
-function changoDance(){ if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; } chango.el.classList.remove("dance"); void chango.el.offsetWidth; chango.el.classList.add("dance"); chango.say("♪ ┏(・o・)┛ ♪ ┗(・o・)┓ ♪"); [523,659,523,784].forEach((f,i)=>tone(f,.12,"triangle",.04,i*.2)); }
+function changoDance(){ if(chango.crazy||chango.returning) return; if(!save.chango){ save.chango=true; persist(); chango.el.hidden=false; } chango.el.classList.remove("dance"); void chango.el.offsetWidth; chango.el.classList.add("dance"); chango.say("♪ ┏(・o・)┛ ♪ ┗(・o・)┓ ♪"); [523,659,523,784].forEach((f,i)=>tone(f,.12,"triangle",.04,i*.2)); }
 
 // typed words anywhere on the page (outside of inputs)
 let typed="";
 const WORDS={cheesefish, matrix:matrixRain, roll:barrelRoll, chango:changoDance, banana:()=>{ rain(["🍌"],35); chango.say("BANANAS!!! 🍌 you get me."); tone(900,.2,"triangle",.05); },
-  glitch, hello:()=>chango.say("hello to you too! 👋"), xyzzy:()=>chango.say("nothing happens.")};
+  glitch, summon:()=>summonMinis(3), hello:()=>chango.say("hello to you too! 👋"), xyzzy:()=>chango.say("nothing happens.")};
 addEventListener("keydown",e=>{
   if(!booted||e.key.length!==1||(e.target.matches&&e.target.matches("input,textarea"))||snake.active) return;
   typed=(typed+e.key.toLowerCase()).slice(-12);
@@ -1536,7 +1956,7 @@ const _ls=CMDS.ls;
 CMDS.ls=a=>{ if(/-a/.test(a||"")){ tprint(`<span class="dim">.</span>  <span class="dim">..</span>  <span class="k">.secrets</span>  <span class="k">.bananas</span>`); } _ls(a); };
 const _cat=CMDS.cat;
 CMDS.cat=a=>{ a=(a||"").trim().toLowerCase();
-  if(a===".secrets"){ unlock("snoop"); return tprint(`<span class="k">.secrets</span><br>- type a word anywhere on the page: something fishy, something fruity, something green & falling<br>- the logo doesn't like being clicked. a lot.<br>- coins go in the slot at the bottom<br>- ↑↑↓↓←→←→BA, obviously<br>- try: <span class="k">fortune</span>, <span class="k">cowsay</span>, <span class="k">roll</span>, <span class="k">matrix</span>, <span class="k">coffee</span>`); }
+  if(a===".secrets"){ unlock("snoop"); return tprint(`<span class="k">.secrets</span><br>- type a word anywhere on the page: something fishy, something fruity, something green & falling<br>- the logo doesn't like being clicked. a lot.<br>- coins go in the slot at the bottom<br>- chango has relatives. speak the ancient word: <span class="k">summon</span> [how many] (send them back with <span class="k">dismiss</span>)<br>- chango can be grabbed. and thrown. and fed (<span class="k">feed</span>).<br>- ↑↑↓↓←→←→BA, obviously<br>- try: <span class="k">fortune</span>, <span class="k">cowsay</span>, <span class="k">roll</span>, <span class="k">matrix</span>, <span class="k">coffee</span>`); }
   if(a===".bananas") return tprint("🍌🍌🍌🍌🍌🍌🍌 <span class='dim'>(chango's stash. don't tell him.)</span>");
   _cat(a); };
 Object.assign(CMDS,{
@@ -1567,12 +1987,19 @@ Object.assign(HINTS,{
   coin:()=>"there's a coin slot in the footer. it's hungry.",
   snoop:()=>"some files are hidden. <b>ls -a</b> might help.",
   roll:()=>"do a barrel roll! (type it.)",
-  owl:()=>"some achievements only show up late at night..."
+  owl:()=>"some achievements only show up late at night...",
+  crazy:()=>"i'm a very patient monkey. you'd have to click me a <b>LOT</b> to annoy me.",
+  catch:()=>"if i ever go wild and start running... try to catch me. (good luck.)",
+  feed:()=>"i could really go for a banana. hover me, there's a 🍌 button.",
+  scratch:()=>"scratch my head! wiggle your mouse back and forth over me.",
+  yeet:()=>"you can grab me and <b>throw</b> me. please be gentle. or don't.",
+  army:()=>"i have relatives. the terminal knows an ancient <b>summoning</b> ritual... check <b>ls -a</b>."
 });
 
 // for the devs who open the console
 console.log("%c<{chimi}>","font:bold 28px monospace;color:#ff4f9a;text-shadow:2px 2px #3be8ff");
 console.log("%chey, you opened devtools. respect. try typing 'cheesefish' on the page, or 'cat .secrets' in the terminal.","color:#b6ff3b;font-family:monospace");
+console.log("%c🐒 psst... type  summon(5)  right here. then  dismiss()  when it gets out of hand.","color:#ffd23b;font-family:monospace;font-size:13px");
 
 /* ================= misc ================= */
 new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) unlock("explore"); }),{threshold:.9}).observe($("#foot"));
@@ -1584,7 +2011,7 @@ async function refresh(){
       fetch(`https://api.github.com/users/${USER}`).then(x=>x.ok?x.json():Promise.reject()),
       fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`).then(x=>x.ok?x.json():Promise.reject())
     ]);
-    profile=u; repos=r.filter(x=>!x.fork).sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at));
+    profile=u; repos=r.filter(x=>!HIDDEN_REPOS.includes(x.name.toLowerCase())).sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at));
     render(); if(booted) countUp();
   }catch(e){ /* offline or rate-limited: snapshot stays */ }
 }
